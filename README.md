@@ -70,23 +70,23 @@ M 키를 누르고 있으면 두 층의 안내도와 방마다 마친 청소 및
 
 | 위치 | 내용 |
 |---|---|
-| `Assets/Scripts/FirstShift.cs`, `RookieAccident.cs`, `WorkshopDoor.cs`, `LessonHud.cs` | 교육 진행, 빗자루 사고, 후문과 작업 안내 |
-| `Assets/Scripts/MuseumOpening.cs`, `MuseumComic.cs`, `ComicForeman.cs`, `OpeningScore.cs` | 오프닝 카메라, 기념사진, 박스 반장 표정, 대사와 음악 |
-| `Assets/Scripts/FractureCut.cs`, `MuseumShards.cs` | 전시물 메시 절단, 파단면과 조각 배치 |
-| `Assets/Scripts/MuseumPlan.cs`, `CampusMap.cs` | 방 번호, 배치, 현재 위치와 안내도 |
-| `Assets/Scripts/MuseumCampus.cs`, `MuseumNave.cs`, `MuseumWalls.cs` | 대회랑, 로비, 통로와 전시실 구조 |
-| `Assets/Scripts/HallMesh.cs`, `Assets/Resources/GrandHall.shader` | 방 단위 메시와 재질 |
-| `Assets/Scripts/HeritageHalls.cs`, `NatureHalls.cs`, `ScienceHalls.cs`, `ArtHalls.cs` | 기본 전시 조형물 48개 |
-| `Assets/Scripts/*Collection.cs` | 테마별 대형 64점과 소형 192점 구성 및 명칭 |
-| `Assets/Scripts/MuseumStairs.cs` | 계단, 난간, 2층 연결 다리 |
+| `Assets/_Project/Code/Gameplay/Flow/FirstShift.cs`, `Gameplay/Cinematics/RookieAccident.cs`, `World/Building/WorkshopDoor.cs`, `UI/LessonHud.cs` | 교육 진행, 빗자루 사고, 후문과 작업 안내 |
+| `Assets/_Project/Code/Gameplay/Cinematics/MuseumOpening.cs`, `MuseumComic.cs`, `ComicForeman.cs`, `OpeningScore.cs` | 오프닝 카메라, 기념사진, 박스 반장 표정, 대사와 음악 |
+| `Assets/_Project/Code/World/Exhibits/FractureCut.cs`, `World/Building/MuseumShards.cs` | 전시물 메시 절단, 파단면과 조각 배치 |
+| `Assets/_Project/Code/World/Building/MuseumPlan.cs`, `UI/CampusMap.cs` | 방 번호, 배치, 현재 위치와 안내도 |
+| `Assets/_Project/Code/World/Building/MuseumCampus.cs`, `MuseumNave.cs`, `MuseumWalls.cs` | 대회랑, 로비, 통로와 전시실 구조 |
+| `Assets/_Project/Code/World/Building/HallMesh.cs`, `Assets/Resources/GrandHall.shader` | 방 단위 메시와 재질 |
+| `Assets/_Project/Code/World/Exhibits/HeritageHalls.cs`, `NatureHalls.cs`, `ScienceHalls.cs`, `ArtHalls.cs` | 기본 전시 조형물 48개 |
+| `Assets/_Project/Code/World/Exhibits/*Collection.cs` | 테마별 대형 64점과 소형 192점 구성 및 명칭 |
+| `Assets/_Project/Code/World/Building/MuseumStairs.cs` | 계단, 난간, 2층 연결 다리 |
 | `Assets/Resources/Puzzles` | PlumJar, CraneVase, SillaCrown 프리팹과 조각 메시 15개, 소재 19개. 자식의 로컬 좌표가 조립 위치입니다. |
 | `Assets/Resources/Art` | [생성 기록](Tools/TexturePrompts.md)에 있는 청화백자 문양, 운학문, 벽화, 정원, 골판지 |
 | `Assets/Resources/Collection` | 박스 반장, 장갑, 빗자루, 걸레, 양 끝의 전시 유물. 기존 3단 청자도 이전 버전 호환용으로 보관합니다. |
 | `Assets/Resources/Stamps`, `Foley` | HUD 아이콘 8개와 24 kHz 모노 효과음 13개 |
-| `Assets/Scripts/FracturedVessels.cs`, `GoldenCrown.cs` | 두 종류의 도자기 파단면과 금관 장식 생성 |
-| `Assets/Scripts/PuzzleCase.cs`, `RelicPiece.cs` | 근접 가이드, 조각 판정, 운반과 회수. 레이어 29는 가이드 판정, 30은 장갑과 들고 있는 조각입니다. |
-| `Assets/Scripts/MuseumRoom.cs`, `FieldKit.cs` | 방 배치, 섞기, 청소 카트, 포장 상자와 안전 고깔 |
-| `Assets/Scripts/MuseumGame.cs`, `MuseumHud.cs` | 조작, 보상과 강화 수치, 화면 안내 |
+| `Assets/_Project/Code/World/Exhibits/FracturedVessels.cs`, `GoldenCrown.cs` | 두 종류의 도자기 파단면과 금관 장식 생성 |
+| `Assets/_Project/Code/Gameplay/Puzzle/PuzzleCase.cs`, `RelicPiece.cs` | 근접 가이드, 조각 판정, 운반과 회수. 레이어 29는 가이드 판정, 30은 장갑과 들고 있는 조각입니다. |
+| `Assets/_Project/Code/World/Building/MuseumRoom.cs`, `FieldKit.cs` | 방 배치, 섞기, 청소 카트, 포장 상자와 안전 고깔 |
+| `Assets/_Project/Code/App/MuseumGame.cs`, `UI/MuseumHud.cs` | 조작, 보상과 강화 수치, 화면 안내 |
 
 **Museum → Create missing gallery assets**로 누락된 프리팹을 만들 수 있습니다. 기존 프리팹은 덮어쓰지 않습니다. **Museum → Build Windows Prototype**으로 실행 파일을 다시 빌드할 수 있습니다.
 
