@@ -17,6 +17,9 @@ if ($InPlace) {
     $snapshot = Join-Path $root 'Builds\GalleryCheck'
     New-Item -ItemType Directory -Force -Path $snapshot | Out-Null
     foreach ($folder in 'Assets','Packages','ProjectSettings') {
+        # Moved or deleted files must not linger in the copy, or scripts compile twice.
+        $stale = Join-Path $snapshot $folder
+        if (Test-Path -LiteralPath $stale) { Remove-Item -LiteralPath $stale -Recurse -Force }
         Copy-Item -LiteralPath (Join-Path $root $folder) -Destination $snapshot -Recurse -Force
     }
 }
