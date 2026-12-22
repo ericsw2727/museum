@@ -6,12 +6,11 @@ using UnityEngine.SceneManagement;
 public sealed partial class MuseumGame : MonoBehaviour
 {
     const int HandsLayer = 30;
-    const int Cost = 30;
     const int WorldMask=Physics.DefaultRaycastLayers & ~(1<<PuzzleCase.GuideLayer);
-    int joined, completed, workshopParts;
+    int joined, completed;
     Camera gloveCamera;
     RelicPiece pointed;
-    PuzzleCase station;
+    PuzzleCase station, inspected;
     Vector3 burstPoint;
     float impact=-5,wrong=-5,guideBlend;
     MuseumRoom room;
@@ -24,8 +23,9 @@ public sealed partial class MuseumGame : MonoBehaviour
     GalleryAudio sound;
     MuseumIcons icons;
     CleanupSpot targetSpot;
-    int cleaned, coins, boost;
-    float pitch=-7f, gravity, nextStroke, noticeUntil, openedAt, equippedAt;
+    readonly UpgradeBook gear=new();
+    int cleaned, coins;
+    float pitch=-7f, gravity, nextStroke, noticeUntil, openedAt;
     bool testing, working, moving, hints=true;
     string notice;
     static Font font;
@@ -43,6 +43,7 @@ public sealed partial class MuseumGame : MonoBehaviour
     {
         testing=Array.IndexOf(Environment.GetCommandLineArgs(),"-museumSmokeTest")>=0;
         room=new MuseumRoom(transform,testing?20261218:Environment.TickCount);
+        InitializeProgress();
         CreatePlayer();
         crew=new BoxCrew(transform,eyes,room.HelperPosition);
         sound=new GalleryAudio(eyes.transform);
@@ -98,6 +99,7 @@ public sealed partial class MuseumGame : MonoBehaviour
         working=moving=false;
         if(opening){AdvanceOpening();return;}
         if(lesson==Lesson.Unlocked){if(Time.time>=doorCue)BeginOpening();return;}
+        if(HandleShopInput())return;
         if(Input.GetKeyDown(KeyCode.R)){SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);return;}
         if(Input.GetKeyDown(KeyCode.Escape)){Lock(false);return;}
         if(Cursor.lockState!=CursorLockMode.Locked){
@@ -107,13 +109,11 @@ public sealed partial class MuseumGame : MonoBehaviour
         if(Input.GetKeyDown(KeyCode.H))hints=!hints;
         if(Input.GetKeyDown(KeyCode.Alpha1))tool=MuseumTool.Broom;
         if(Input.GetKeyDown(KeyCode.Alpha2))tool=MuseumTool.Cloth;
-        if(!Training && Input.GetKeyDown(KeyCode.F))Upgrade(false);
-        else if(!Training && Input.GetKeyDown(KeyCode.G))Upgrade(true);
         Move();
         Recover();
         Aim();
         if(Input.GetKeyDown(KeyCode.E))Interact();
-        if(Input.GetMouseButton(0)&&!Full&&targetSpot&&targetSpot.RequiredTool==tool&&!targetSpot.Finished){
+        if(!waitForRelease&&Input.GetMouseButton(0)&&!Full&&targetSpot&&targetSpot.RequiredTool==tool&&!targetSpot.Finished){
             working=true;
             if(Time.time>=nextStroke){
                 sound.Play(tool==MuseumTool.Broom?"sweep":"wipe");
@@ -147,7 +147,7 @@ public sealed partial class MuseumGame : MonoBehaviour
         moving=x!=0||z!=0;
         Vector3 direction=controller.transform.TransformDirection(Vector3.ClampMagnitude(new(x,0,z),1));
         gravity=controller.isGrounded?-1.8f:gravity-19*Time.deltaTime;
-        float speed=3.85f*(1+Mathf.Min(boost,24)*.055f);
+        float speed=gear.WalkSpeed(Full);
         controller.Move((direction*speed+Vector3.up*gravity)*Time.deltaTime);
     }
 
@@ -168,31 +168,35 @@ public sealed partial class MuseumGame : MonoBehaviour
 
     void Aim()
     {
-        focus=null;targetSpot=null;station=null;pointed=null;
+        focus=null;targetSpot=null;station=null;pointed=null;inspected=null;
         Ray ray=new Ray(eyes.transform.position,eyes.transform.forward);
-        float reach=3.13f+Mathf.Min(boost,9)*.095f;
-        bool hitWorld=Physics.Raycast(ray,out var hit,7.95f,WorldMask,QueryTriggerInteraction.Collide);
-        if(hitWorld && hit.distance<=reach)focus=hit.collider.transform;
+        const float toolReach=3.13f;
+        float pickup=gear.PickupRange;
+        bool hitWorld=Physics.Raycast(ray,out var hit,7.95f+gear.ExtraFitRange,WorldMask,QueryTriggerInteraction.Collide);
+        if(hitWorld && (hit.distance<=toolReach || hit.distance<=pickup && hit.collider.TryGetComponent<RelicPiece>(out _)))
+            focus=hit.collider.transform;
         if(focus){
             focus.TryGetComponent(out targetSpot);
             focus.TryGetComponent(out pointed);
         }
         int here=CurrentRoom;
+        float inspectRange=hitWorld?Mathf.Min(6f,hit.distance):6f;
         foreach(var c in room.Exhibits){
             if(Training && (lesson!=Lesson.Repair || c!=Practice))continue;
             if(c.RoomId!=here && !c.Near)continue;
+            if(c.Cut && !Full && !targetSpot && !pointed && c.Inspect(ray,ref inspectRange))inspected=c;
             bool facing=hitWorld && hit.collider.transform==c.Shell;
-            c.UpdateGuide(eyes.transform.position,ray,facing,carried);
+            c.UpdateGuide(eyes.transform.position,ray,facing,carried,gear.ExtraFitRange);
             if(station!=null&&station.Fits(carried))continue;
             if(facing || (c.Cut && c.Near && c.Hover>=0 && (station==null||c==carried?.Case)))station=c;
         }
         if(Full||station!=null||targetSpot||pointed)return;
         // Forgiving pickup only. Fitting requires aiming at a particular 3D region.
-        if(Physics.SphereCast(ray,.085f,out var near,reach,WorldMask,QueryTriggerInteraction.Collide)){
+        if(Physics.SphereCast(ray,.085f,out var near,pickup,WorldMask,QueryTriggerInteraction.Collide)){
             var t=near.collider.transform;
             if(t.TryGetComponent<RelicPiece>(out var pick)){
                 if(!hitWorld||near.distance<=hit.distance+.08f){focus=t;pointed=pick;}
-            }else if(t.TryGetComponent(out targetSpot))focus=t;
+            }else if(near.distance<=toolReach&&t.TryGetComponent(out targetSpot))focus=t;
         }
     }
     void Interact()
@@ -231,7 +235,7 @@ public sealed partial class MuseumGame : MonoBehaviour
         float yaw=piece.Case.Cut?0:piece.Case.Id==2?0:piece.Order==1?-50:piece.Order==3?50:0;
         piece.transform.localRotation=Quaternion.Euler(10,yaw,0);
         Layer(piece.transform,HandsLayer);
-        sound.Play("grab");noticeUntil=0;
+        sound.Play("grab");noticeUntil=rewardUntil=0;
         return true;
     }
 
@@ -261,10 +265,14 @@ public sealed partial class MuseumGame : MonoBehaviour
         Layer(piece.transform,0);
         station.Install(piece);
         joined++;carried=null;
-        if(station.RoomId==1)workshopParts++;
-        coins+=10;
+        // Commit progress on the accepted placement. The delayed animation
+        // must never grant currency or depend on where the player looks next.
         bool done=station.Complete;
-        if(done){completed++;coins+=30;}
+        placed[station.RoomId]++;
+        if(done){
+            completed++;
+            AwardCompletion(station.RoomId,station);
+        }
         StartCoroutine(Snap(piece,from,rotation,done));
         return true;
     }
@@ -284,24 +292,25 @@ public sealed partial class MuseumGame : MonoBehaviour
         obj.SetLocalPositionAndRotation(piece.Socket,Quaternion.identity);
         burstPoint=goal;impact=Time.time;
         sound.Play(done?"place":"snap");
-        Notify(done?piece.Case.Name+" 복원 완료!   +40":piece.Case.Name+"   "+piece.Case.Installed+" / "+piece.Case.Parts.Length+"    +10");
         CheckOpening();
     }
     void Sweep(CleanupSpot spot,float seconds)
     {
-        float dt=seconds*(1+boost*.35f);
+        float dt=seconds*gear.CleanRate;
         Clean(spot,tool,dt);
-        if(Training||boost<1)return;
+        if(Training)return;
         foreach(var nearby in room.Spots)
             if(nearby!=spot && !nearby.Finished && nearby.RoomId==spot.RoomId && nearby.RequiredTool==tool &&
-               Vector3.Distance(spot.transform.position,nearby.transform.position)<1.93f+.65f*Mathf.Min(boost,6))
+               (spot.transform.position-nearby.transform.position).sqrMagnitude<=gear.SweepRadius*gear.SweepRadius)
                 Clean(nearby,tool,dt);
     }
     void Clean(CleanupSpot spot,MuseumTool selected,float seconds)
     {
         if(!spot.gameObject.activeInHierarchy||!spot.Apply(selected,seconds))return;
-        cleaned++;coins+=15;sound.Play("clean");
-        Notify("말끔해요!   +15");CheckOpening();
+        cleaned++;swept[spot.RoomId]++;
+        sound.Play("clean");
+        if(!AwardCompletion(spot.RoomId,null))Notify("말끔해요!");
+        CheckOpening();
     }
     void CheckOpening()
     {
@@ -310,15 +319,6 @@ public sealed partial class MuseumGame : MonoBehaviour
         if(openedAt>0)return;
         room.Reopen();openedAt=Time.time;
         sound.Play("open");Lock(false);
-    }
-    void Upgrade(bool lucky)
-    {
-        if(coins<Cost||Reopened){Notify("강화에는 30 코인이 필요해요");return;}
-        coins-=Cost;
-        int gain=lucky?(UnityEngine.Random.value<.5f?3:0):1;
-        boost+=gain; equippedAt=Time.time;
-        sound.Play(gain>0?"upgrade":"miss");
-        Notify(gain==0?"꽝!   반장님이 눈을 피합니다":$"청소 속도 +{gain*35}%   ·   장비 Lv. {boost+1}");
     }
     void Notify(string msg){notice=msg;noticeUntil=Time.time+1.65f;}
     static void Lock(bool locked){

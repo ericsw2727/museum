@@ -35,13 +35,19 @@ public sealed partial class MuseumGame
         bool repair=lesson==Lesson.Repair;
         bool ready=lesson==Lesson.Unlocked;
         int step=sweep?1:repair?2:3;
-        string title=sweep?"빗자루로 바닥 쓸기":repair?"청화백자 복원    "+Practice.Installed+" / 5":
+        string title=sweep?"빗자루로 바닥 쓸기":repair?$"청화백자   {Practice.Installed}/5   ·   {Practice.Percent}%":
             ready?"첫 근무 완료!":"왼쪽 유리의 손자국 닦기";
-        Panel(20,19,314,105,Cocoa,17);
-        Icon(ready?"check":sweep?"broom":repair?"jar":"cloth",32,34,44);
-        Label(86,27,223,27,"신입 교육    ·    0"+step+" / 03",15,Honey);
-        Label(86,54,241,33,title,19,Vanilla);
-        for(int i=0;i<3;i++)Panel(39+i*94,99,88,6,i>=step?new Color(1,1,1,.2f):i+1==step&&!ready?Honey:Sea,3);
+        FieldStock(20,20,312,133,FieldPage);
+        Panel(20,20,312,65,FieldTeal,4);
+        Panel(20,80,312,5,FieldInk,0);
+        CrewStamp(ready?1:0,22,13,69,69);
+        FieldTape(288,19,64,6);
+        Label(96,26,221,23,"신입 교육    0"+step+" / 03",17,FieldGold);
+        Label(96,48,233,29,title,20,FieldPage);
+        for(int i=0;i<3;i++)Panel(35+i*96,93,89,7,i>=step?FieldRule:i+1==step&&!ready?FieldGold:FieldTeal,2);
+        Label(35,107,134,37,"01  복원실 완성도",16,FieldInk);
+        RoomMeter(172,121,84,10,1);
+        Label(260,106,63,38,RoomPercent(1)+"%",21,FieldTeal,true);
         if(ready||!hints)return;
         if(!repair){
             var spot=sweep?FirstSweep:FirstWipe;
@@ -68,38 +74,32 @@ public sealed partial class MuseumGame
         return Practice.Near?"빈자리를 조준해 민트색으로 바뀌면 E를 누르세요":"청화백자 진열장 앞으로 다가가세요";
     }
 
-    // Cache once per repaint so the map, current-room HUD and hints agree.
-    const int Districts=MuseumPlan.AdditionalRooms+2;
-    readonly int[] chores=new int[Districts],swept=new int[Districts],
-        sizes=new int[Districts],placed=new int[Districts];
-    void CountProgress(){
-        for(int i=0;i<Districts;i++)chores[i]=swept[i]=sizes[i]=placed[i]=0;
-        foreach(var s in room.Spots){
-            chores[s.RoomId]++;
-            if(s.Finished)swept[s.RoomId]++;
-        }
-        foreach(var c in room.Exhibits){
-            sizes[c.RoomId]+=c.Parts.Length;
-            placed[c.RoomId]+=c.Installed;
-        }
+    void RoomMeter(float x,float y,float w,float h,int id){
+        Panel(x-2,y-2,w+4,h+4,FieldInk,4);
+        Panel(x,y,w,h,MapInk(0x795e50),2);
+        int total=sizes[id]+chores[id],n=placed[id]+swept[id];
+        if(n>0)Panel(x,y,w*n/total,h,FinishedRoom(id)?Sea:FieldGold,2);
     }
-    bool FinishedRoom(int id)=>swept[id]==chores[id]&&placed[id]==sizes[id];
     void WorkCard(){
-        CountProgress();
         int id=CurrentRoom;
         GuideCard();
-        Panel(20,110,293,42,Cocoa,12);
-        if(id==0){
-            Label(32,110,269,42,$"회랑 청소    {swept[0]} / {chores[0]}",17,FinishedRoom(0)?Sea:Vanilla,true);
-        }else{
-            Icon(swept[id]==chores[id]?"check":"sparkle",33,116,30);
-            Label(73,110,77,42,$"{swept[id]} / {chores[id]}",17,Vanilla);
-            Panel(140,119,2,24,new Color(1,.94f,.79f,.28f));
-            Icon(placed[id]==sizes[id]?"check":"jar",161,116,30);
-            Label(202,110,99,42,$"{placed[id]} / {sizes[id]}",17,FinishedRoom(id)?Sea:Vanilla);
+        Label(34,87,176,29,FinishedRoom(id)?"복원 완료":id==0?"회랑 완성도":"전시실 완성도",18,FieldInk);
+        Label(229,85,74,31,RoomPercent(id)+"%",23,FieldTeal,true);
+        RoomMeter(36,117,258,8,id);
+        Icon(swept[id]==chores[id]?"check":"sparkle",32,132,25);
+        Label(61,130,94,30,$"청소 {swept[id]}/{chores[id]}",16,FieldInk);
+        if(id!=0){
+            Icon(placed[id]==sizes[id]?"check":"jar",162,132,25);
+            Label(192,130,109,30,$"조각 {placed[id]}/{sizes[id]}",16,FieldInk);
+        }else Label(141,130,162,30,$"전체 복원 {completed}/{room.Exhibits.Count}점",16,FieldInk,true);
+        for(int i=0;i<27;i++)Panel(32+i*10,161,6,2,FieldRule,0);
+        FieldKey(32,169,42,"Tab");
+        Label(80,167,100,28,id==0?"회랑 현황":"유물별 현황",16,FieldTeal);
+        if(roomPaid[id])Label(175,167,125,28,"보상 수령 완료",16,FieldTeal,true);
+        else{
+            Icon("coin",182,169,24);
+            Label(210,167,95,28,$"완성 +{RoomReward}",16,FieldInk);
         }
-        Panel(20,158,293,31,Cocoa,10);
-        Label(20,158,293,31,$"전체   청소 {cleaned}/{room.Spots.Length}   ·   복원 {completed}/{room.Exhibits.Count}점",14,Vanilla,true);
         if(hints && !Full && !pointed && !targetSpot && !Reopened){
             // Help locate the last smudges, especially in the long open nave.
             if(id==0||placed[id]==sizes[id]||chores[id]-swept[id]<=2){

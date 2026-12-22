@@ -6,17 +6,23 @@ public sealed partial class MuseumGame
     static readonly Color Cocoa=new Color32(49,35,31,231), Vanilla=new Color32(255,244,214,255),
         Honey=new Color32(255,204,78,255), Sea=new Color32(118,226,185,255), Charcoal=new Color32(49,33,25,255);
     GUIStyle lettering;
+    static readonly char[] FallbackPunctuation="·→−×◆▶…•–↑※←↓℃".ToCharArray();
     float W,H;
     void Panel(float x,float y,float w,float h,Color color,float radius=13) {
         GUI.DrawTexture(new Rect(x,y,w,h),Texture2D.whiteTexture,ScaleMode.StretchToFill,true,0,color,0,radius);
     }
     void Label(float x,float y,float w,float h,string value,int size,Color color,bool centered=false,bool bold=true) {
+        if(size>=16 && !opening && value!=null && value.IndexOfAny(FallbackPunctuation)<0){
+            FieldText(x,y,w,h,value,size,color,centered);
+            return;
+        }
         lettering.alignment=centered?TextAnchor.MiddleCenter:TextAnchor.MiddleLeft;
         lettering.fontStyle=bold?FontStyle.Bold:FontStyle.Normal;
         lettering.fontSize=size;lettering.normal.textColor=color;
         GUI.Label(new Rect(x,y,w,h),value,lettering);
     }
     void Icon(string key,float x,float y,float size){
+        if(!opening && key=="coin"){Prize(0,x,y,size);return;}
         GUI.DrawTexture(new Rect(x,y,size,size),icons.Get(key));
     }
     void Hint(string msg,float y,Color c,float minWidth=0){
@@ -82,25 +88,18 @@ public sealed partial class MuseumGame
     void OnGUI()
     {
         if(icons==null||Event.current.type!=EventType.Repaint)return;
-        if(lettering==null)lettering=new GUIStyle(){font=InterfaceFont};
+        if(lettering==null){LoadFieldKit();lettering=new GUIStyle(){font=InterfaceFont};}
         var prev=GUI.matrix;
-        float k=Mathf.Min(Screen.height/720f,Screen.width/1100f);
+        float k=HudScale;
         W=Screen.width/k;H=Screen.height/k;
         GUI.matrix=Matrix4x4.Scale(new(k,k,1));
         if(opening){DrawOpening();GUI.matrix=prev;return;}
+        if(shopOpen){DrawUpgrades();GUI.matrix=prev;return;}
+        if(!Training && (previewMap || Input.GetKey(KeyCode.M))){FloorPlan();GUI.matrix=prev;return;}
+        if(!Training && (previewLedger || Input.GetKey(KeyCode.Tab))){DrawLedger();GUI.matrix=prev;return;}
         float cx=W/2,cy=H/2;
         if(Training)LessonCard();else WorkCard();
-        Panel(W-229,19,208,54,Cocoa,18);
-        Icon("coin",W-219,27,38);
-        Label(W-171,24,60,42,coins.ToString(),coins>=1000?16:22,Honey);
-        Panel(W-112,29,80,34,Time.time-equippedAt<.45f&&boost>0?Honey:Sea,10);
-        Label(W-112,29,80,34,"Lv. "+(boost+1),18,Charcoal,true);
-        if(!Training && !Reopened && coins>=Cost){
-            Panel(W-276,81,255,94,Cocoa);
-            Label(W-258,84,220,30,"장비 강화    30 코인",16,Honey);
-            Label(W-258,112,224,26,"F   확정 +1",16,Vanilla);
-            Label(W-258,137,230,29,"G   뽑기 +3 / 꽝    각 50%",16,Vanilla);
-        }
+        DrawShopShortcut();
         if(Reopened && (CurrentRoom==1||Time.time-openedAt<3)) {
             float t=Mathf.Clamp01((Time.time-openedAt)*2.5f);
             float y=H*.17f+12*(1-t);
@@ -125,22 +124,14 @@ public sealed partial class MuseumGame
                     Panel(cx-17,cy-2,8,4,Sea,2);Panel(cx+9,cy-2,8,4,Sea,2);
                     Panel(cx-2,cy-17,4,8,Sea,2);Panel(cx-2,cy+9,4,8,Sea,2);
                 }
-                if(pointed && !Full){
-                    string item=pointed.Case.Name;
-                    lettering.fontSize=20;lettering.fontStyle=FontStyle.Bold;
-                    float w=Mathf.Max(169,lettering.CalcSize(new GUIContent(item)).x+48);
-                    Panel(cx-w*.5f,cy-103,w,77,Cocoa,15);
-                    Label(cx-w*.5f,cy-98,w,35,item,20,Honey,true);
-                    Label(cx-w*.5f,cy-67,w,30,"E   조각 집기",15,Vanilla,true);
-                    Panel(cx-3,cy-21,6,6,Honey,3);
-                }
+                DrawExhibitProgress();
                 SnapFlash();
                 if(targetSpot&&!targetSpot.Finished&&!Full&&targetSpot.RequiredTool==tool){
                     Panel(cx-66,cy+22,132,13,Cocoa,7);
                     if(targetSpot.Progress>0)Panel(cx-63,cy+25,126*targetSpot.Progress,7,Sea,4);
                 }
                 Hint(ContextHint(),H-119,aligned?Sea:Vanilla);
-                if(Time.time<noticeUntil)Hint(notice,H*.20f,Honey);
+                if(Time.time<noticeUntil)Hint(notice,Mathf.Max(132,H*.20f),Honey);
             }else Hint("클릭해서 계속하기",H-114,Honey);
             if(carried){
                 Panel(cx-194,H-68,388,48,Cocoa,15);
@@ -149,18 +140,23 @@ public sealed partial class MuseumGame
                 Label(cx+6,H-64,180,40,"Q 놓기    ·    우클릭 던지기",14,Vanilla,true);
             }
             else for(int i=0;i<2;i++){
-                float left=cx-125+i*129;
-                bool equipped=(int)tool==i&&!Full;
-                Panel(left,H-70,121,53,equipped?Honey:Cocoa,15);
-                Icon(i==0?"broom":"cloth",left+6,H-63,39);
-                Label(left+45,H-66,78,44,i==0?"1 빗자루":"2 걸레",16,equipped?Charcoal:Vanilla);
+                float left=cx-132+i*137;
+                bool equipped=(int)tool==i;
+                float top=H-(equipped?71:63);
+                var saved=TiltAt(left+63,top+22,equipped?-3:2);
+                FieldStock(left,top,124,43,equipped?FieldGold:FieldPage);
+                FieldKey(left+5,top+10,22,(i+1).ToString());
+                if(i==0)KitArt(1,left+27,top-9,52,54);
+                else Icon("cloth",left+28,top-2,46);
+                FieldText(left+74,top+1,50,40,i==0?"빗자루":"걸레",18,FieldInk,true);
+                GUI.matrix=saved;
             }
             if(hints) {
                 Panel(20,H-54,363,36,Cocoa,12);
                 Label(20,H-54,363,36,Training?"WASD 이동   ·   마우스 시점   ·   T 조각 회수":"WASD 이동   ·   M 안내도   ·   T 회수   ·   H 안내",14,Vanilla,true);
             }
         }
-        if(!Training && (previewMap||Input.GetKey(KeyCode.M)))FloorPlan();
+        if(Time.time<rewardUntil)DrawReward();
         GUI.matrix=prev;
     }
 }

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>복원반 장비 수첩 미리보기</title>
+<style>
+@font-face{font-family:Jua;src:url("../Assets/Resources/Lettering/Jua-Regular.ttf")}
+*{box-sizing:border-box}
+body{margin:0;font:18px Jua,"Malgun Gothic",sans-serif;color:#fff5d8;background:#261f19;overflow:hidden}
+body:before{content:"";position:fixed;inset:-40px;background:linear-gradient(#160d0aaf,#171514d0),url("Screenshots/00-Lobby.png") center/cover;filter:blur(5px)}
+main{position:fixed;inset:0;display:grid;place-items:center}
+canvas{display:block;width:min(98vw,148vh);max-height:94vh;aspect-ratio:1100/690;touch-action:manipulation}
+nav{position:fixed;bottom:7px;left:0;right:0;text-align:center;font-size:15px;text-shadow:1px 1px 2px #000}
+button{background:#ffca44;color:#352313;border:0;border-radius:4px;font:inherit;padding:4px 10px;margin-left:9px;cursor:pointer}
+</style></head>
+<body>
+<main><canvas width="1100" height="690" aria-label="박물관 장비 수첩. 장비 그림을 클릭한 뒤 망치로 확정 강화, 주사위로 도박 강화를 시험해 보세요."></canvas></main>
+<nav>디자인 미리보기 &nbsp; / &nbsp; 게임 저장 데이터와 무관합니다 <button id="reset">처음</button><button id="demo">중간</button><button id="max">최고 단계</button></nav>
+<script>
+"use strict";
+const {StatNames,StatTips,KitNames,Ranks,Advice}={"StatNames":["이동 속도","청소 속도","청소 범위","줍기 거리","운반 속도","조립 거리"],"StatTips":["빈손이든 양손 가득이든 발걸음이 빨라져요.","빗자루질과 걸레질이 모두 빨라져요.","같은 방에서 같은 종류의 오염을 한꺼번에!","조금 멀리 떨어진 조각도 손에 쏙 들어와요.","조각을 든 동안 이동 속도에 더해져요.","멀리서도 조립 자리가 보이고 끼울 수 있어요."],"KitNames":["날쌘 운동화","먼지 사냥꾼","회오리 걸레","쭉쭉 집게","쌩쌩 손수레","자석 도자기"],"Ranks":["신입 복원사","견습 복원사","정식 복원사","숙련 복원사","수석 복원사","복원 명인","박물관의 전설"],"Advice":["지각할 땐 이게 최고지!","먼지야, 퇴근해라!","한 번에 싹 밀어 볼까?","저쪽 조각도 내 거야!","깨지면... 또 고치지 뭐!","딱 소리가 나면 성공!"]};
+const canvas=document.querySelector('canvas'), c=canvas.getContext('2d');
+const scale=Math.min(2,Math.max(1,devicePixelRatio||1));
+canvas.width=1100*scale;
+canvas.height=690*scale;
+c.scale(scale,scale);
+const art={},ink='#302121',paper='#fff7e2',jade='#09564d',gold='#ffc53e',red='#bf3920',rule='#d4b791';
+const regions=[[3,14,501,486],[511,14,460,486],[989,14,546,493],[0,523,501,490],[510,526,509,491],[1033,528,501,483]];
+const poses=[[0,116,718,606],[724,0,722,724],[1456,0,715,724]];
+const price=30;
+let selected=2,hover='',wallet=6130,levels=[34,46,25,17,38,12],status='',pose=0,clearTimer,open=true,ready=false;
+const total=()=>levels.reduce((n,v)=>n+v,0);
+const slot=i=>[76+148*(i%3),126+165*Math.floor(i/3),138,154];
+const action=g=>[g?817:593,450,212,86];
+const hit=(p,[x,y,w,h])=>p.x>=x && p.x<x+w && p.y>=y && p.y<y+h;
+function target(p){
+  if(!open)return 'open';
+  if(hit(p,[1029,15,56,56]))return 'close';
+  for(let i=0;i<6;i++)if(hit(p,slot(i)))return 'slot'+i;
+  if(levels[selected]<60){
+    if(hit(p,action(false)))return 'fixed';
+    if(hit(p,action(true)))return 'lucky';
+  }
+  return '';
+}
+function value(i,lv){
+  const units=[0,0,195,313,0,0][i]+lv*[1,2,6,3,1,3][i];
+  return [2,3,5].includes(i)?(i===5?'+':'')+(units/100).toFixed(2)+' m':'+'+units+'%';
+}
+function choose(i){
+  selected=i;hover='';status='';pose=0;clearTimeout(clearTimer);draw();
+}
+function preset(kind){
+  levels=kind===0?[0,0,0,0,0,0]:kind===1?[34,46,25,17,38,12]:[60,60,60,60,60,60];
+  wallet=[30,6130,430][kind];open=true;choose([0,2,5][kind]);
+}
+function purchase(lucky){
+  if(!open||levels[selected]===60)return;
+  clearTimeout(clearTimer);
+  if(wallet<price){status=(price-wallet)+'코인이 더 필요해요!';pose=2}
+  else{
+    wallet-=price;
+    const count=lucky?(Math.random()<.5?3:0):1;
+    const gain=Math.min(count,60-levels[selected]);
+    levels[selected]+=gain;pose=gain?1:2;
+    status=gain?(lucky?'대박!  ':'성공!  ')+StatNames[selected]+'  +'+gain+'단계':'꽝!  내 코인 돌려줘...';
+    if(levels[selected]===60)status=StatNames[selected]+' 최고 단계!';
+    if(total()===360)status='반장님, 제가 해냈어요!';
+  }
+  clearTimer=setTimeout(()=>{status='';pose=0;draw()},2300);
+  draw();
+}
+function text(s,x,y,sz,col=ink,align='center'){
+  c.font=sz+'px Jua, "Malgun Gothic",sans-serif';c.textAlign=align;c.textBaseline='middle';c.fillStyle=col;c.fillText(s,x,y+1);
+}
+function box(x,y,w,h,fill,r=0){
+  if(w<=0)return;
+  c.fillStyle=fill;c.beginPath();c.roundRect(x,y,w,h,r);c.fill();
+}
+function turn(x,y,a,fn){c.save();c.translate(x,y);c.rotate(a*Math.PI/180);c.translate(-x,-y);fn();c.restore()}
+function line(x,y,u,v,col,weight=3){c.strokeStyle=col;c.lineWidth=weight;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.stroke()}
+function crop(img,[a,b,w,h],x,y,W,H){
+  const s=Math.min(W/w,H/h);
+  c.drawImage(img,a,b,w,h,x+(W-w*s)/2,y+(H-h*s)/2,w*s,h*s);
+}
+const icon=(i,x,y,w,h)=>crop(art.Kit,regions[i],x,y,w,h);
+const prize=(i,x,y,s)=>crop(art.Prizes,[724*i+2,2,720,720],x,y,s,s);
+function meter(x,y,w,n,maximum){
+  box(x-2,y-2,w+4,16,ink,4);
+  for(let i=0;i<6;i++){
+    const l=x+1+i*w/6,ww=w/6-2;
+    box(l,y,ww,12,'#cdb797',2);
+    box(l,y,ww*Math.max(0,Math.min(1,n*6/maximum-i)),12,n===maximum?gold:'#18bba4',2);
+  }
+}
+function button(g){
+  const [x,y,w,h]=action(g),hot=hover===(g?'lucky':'fixed'),on=wallet>=price;
+  turn(x+w/2,y+43,hot?(g?1.5:-1.5):0,()=>{
+    const t=y-(hot?3:0);
+    box(x,t,w,h+(hot?9:6),ink,12);
+    box(x+4,t+4,w-8,h-5,on?(g?'#db7021':'#127468'):'#928876',9);
+    box(x+4,t+4,w-8,h-11,on?(g?gold:'#58d7b4'):'#d2c7b4',8);
+    box(x+10,t+6,w-20,4,'#ffffff90',2);
+    box(x+9,t+10,27,24,ink,5);box(x+11,t+12,23,17,paper,2);text(g?'G':'F',x+22,t+21,16);
+    prize(g?2:1,x+19,t+17,57);text(g?'도박 강화':'확정 강화',x+139,t+28,23);
+    text('+'+Math.min(g?3:1,60-levels[selected]),x+102,t+58,23);
+    box(x+128,t+46,2,22,'#45250566');prize(0,x+137,t+44,26);text(price,x+182,t+58,20);
+  })
+}
+function draw(){
+  c.clearRect(0,0,1100,690);
+  if(!ready){text('수첩을 펼치는 중...',550,345,27,paper);return}
+  if(!open){box(375,302,350,78,ink,10);text('U    장비 수첩 펼치기',550,341,29,gold);return}
+  c.save();c.shadowColor='#000b';c.shadowOffsetY=10;c.shadowBlur=10;c.drawImage(art.Journal,-4,0,1100,690);c.restore();
+  turn(195,88,-3,()=>{line(104,103,281,100,gold,13);line(127,111,262,109,red);text('장비 강화',194,81,42)});
+  turn(408,83,2,()=>{box(327,62,181,45,ink,6);box(330,65,175,38,jade,4);prize(0,312,55,56);text(wallet.toLocaleString('en-US')+' 코인',431,84,23,gold)});
+  turn(1057,43,hover==='close'?11:5,()=>{
+    box(1029,15,56,59,ink,13);box(1033,19,48,46,'#e6532b',10);
+    line(1047,33,1067,53,paper,8);line(1047,53,1067,33,paper,8)
+  });
+  for(let i=0;i<6;i++){
+    const [x,y]=slot(i),active=i===selected,hot=hover==='slot'+i;
+    turn(x+69,y+76,active?-3.4:hot?2.4:0,()=>{
+      if(active||hot){
+        box(x+3,y+5,138,154,'#35170648',10);box(x-1,y-1,140,156,ink,10);
+        box(x+3,y+3,132,148,active?gold:paper,7);box(x+8,y+8,122,138,active?'#ffdb63':'#fff1cc',5);
+      }
+      icon(i,x+13,y+(hot?1:6),112,hot?91:87);
+      if(active){line(x+4,y+35,x-8,y+32,ink,4);line(x+7,y+27,x-6,y+14,ink,4);line(x+16,y+19,x+12,y+7,ink,4)}
+      text(StatNames[i],x+69,y+107,21);
+      if(levels[i]===60){box(x+31,y+121,76,24,red,2);text('MAX',x+69,y+133,19,paper)}
+      else text('Lv. '+levels[i],x+69,y+132,18,active?red:jade);
+    })
+  }
+  for(let i=0;i<425;i+=11){box(76+i,460,7,2,rule);box(597+i,345,7,2,rule)}
+  const n=total(),face=pose||(n===360?1:0);
+  turn(134,536,-6,()=>crop(art.Rookie,poses[face],45,464,167,147));
+  box(211,477,298,48,ink,19);
+  turn(214,505,44,()=>{box(203,498,19,19,ink,1);box(208,501,15,14,paper)});
+  box(214,480,292,42,paper,16);
+  text(status||(n===360?'반장님, 제가 해냈어요!':Advice[selected]),360,501,19,face===2?red:ink);
+  text(Ranks[Math.floor(n/60)],217,545,23,jade,'left');text(n+' / 360',450,545,20);meter(218,567,286,n,360);
+  const lv=levels[selected],lucky=hover==='lucky';
+  text(StatNames[selected],599,82,35,ink,'left');text('Lv. '+lv+' / 60',946,81,23,jade);meter(879,100,136,lv,60);
+  c.drawImage(art.Blast,580,116,462,186);icon(selected,676,113,265,185);
+  turn(943,274,-6,()=>{box(867,253,153,37,ink,2);text(KitNames[selected],943,271,20,paper)});
+  text(StatTips[selected],810,322,19);
+  if(lv===60){
+    turn(657,166,-13,()=>{box(597,135,120,57,red);box(601,139,112,49,paper);box(604,142,106,43,red);text('MAX',657,163,33,paper)});
+    text('최종 효과',809,373,20,jade);line(740,428,878,422,gold,13);text(value(selected,lv),809,410,43);
+    turn(808,511,-4,()=>{box(628,467,361,93,red,6);box(632,471,353,85,paper,4);box(637,476,343,75,red,2);box(640,479,337,69,paper,2);text(n===360?'박물관의 전설':'최고 단계 달성!',808,512,37,red)});
+  }else{
+    text('현재 효과',679,367,17,'#805938');text(value(selected,lv),679,403,31);
+    line(788,402,828,402,ink,7);line(813,389,828,402,ink,7);line(813,415,828,402,ink,7);
+    text(lucky?'도박 성공 시':'확정 강화 후',936,367,17,lucky?red:jade);
+    line(873,418,1000,413,gold,11);
+    text(value(selected,Math.min(60,lv+(lucky?3:1))),936,403,34,lucky?red:jade);
+    button(false);button(true);
+    text(wallet<price?'유물 한 점을 완성하면 30코인을 받아요!':'도박 성공률 50%   /   실패해도 현재 단계는 유지돼요.',808,568,17,'#805938');
+  }
+  box(300,649,505,41,'#170d09df',6);text('WASD 선택      F 확정      G 도박      U / Esc 닫기',552,669,18,paper);
+}
+function read(e){
+  const r=canvas.getBoundingClientRect();
+  return target({x:(e.clientX-r.left)*1100/r.width,y:(e.clientY-r.top)*690/r.height});
+}
+canvas.addEventListener('pointermove',e=>{let h=read(e);if(h!==hover){hover=h;canvas.style.cursor=h?'pointer':'default';draw()}});
+canvas.addEventListener('pointerleave',()=>{hover='';draw()});
+canvas.addEventListener('click',e=>{
+  const tag=read(e);
+  if(tag==='close'||tag==='open'){open=!open;hover='';draw()}
+  if(tag.startsWith('slot'))choose(Number(tag.slice(-1)));
+  if(tag==='fixed'||tag==='lucky')purchase(tag==='lucky');
+});
+window.addEventListener('keydown',e=>{
+  if(e.repeat)return;
+  const k=e.key.toLowerCase();
+  if(k==='u'||k==='escape'){open=k==='u'?!open:false;draw();return}
+  if(!open)return;
+  const pos={w:3,s:3,a:2,d:1,arrowleft:2,arrowright:1,arrowdown:3,arrowup:3}[k];
+  if(pos){e.preventDefault();choose(pos===3?(selected+3)%6:3*Math.floor(selected/3)+(selected+pos)%3)}
+  if(k==='g'||k==='f')purchase(k==='g');
+});
+['reset','demo','max'].forEach((id,i)=>document.getElementById(id).onclick=()=>preset(i));
+draw();
+async function init(){
+  await Promise.all(['Blast','Kit','Journal','Prizes','Rookie'].map(async name=>{
+    const img=new Image();img.src='../Assets/Resources/FieldKit/'+name+'.png';
+    await img.decode();art[name]=img;
+  }));
+  if(document.fonts)await document.fonts.load('20px Jua').catch(()=>{});
+  ready=true;draw();
+}
+init().catch(()=>{c.clearRect(0,0,1100,690);text('프로젝트의 Docs 폴더 안에서 열어 주세요.',550,345,24,paper)});
+</script>
+</body></html>

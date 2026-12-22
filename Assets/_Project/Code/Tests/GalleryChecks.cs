@@ -78,13 +78,17 @@ public sealed partial class MuseumGame
         var end=new WaitForEndOfFrame();
         yield return new WaitForSeconds(.62f);
         Check(lesson==Lesson.Sweep && CurrentRoom==1 && !opening,"interactive start in workshop");
+        CheckUpgrades();
+        Check(coins==0 && gear.Total==0 && Practice.Percent==0 && RoomPercent(1)==0 && !FinishedRoom(1),
+            "fresh run starts at zero coins and zero progress");
         bool Blocked()=>Physics.Raycast(new Vector3(0,1.5f,-5),Vector3.back,2.5f,WorldMask,QueryTriggerInteraction.Ignore);
         Check(Blocked(),"closed workshop doors block the exit");
         foreach(var p in room.Shards)if(p.GetComponent<Collider>().enabled||p.Fitted)
             throw new InvalidOperationException("loose before spill "+p.name);
         Check(room.Spots.Length==211 && !FirstWipe.gameObject.activeSelf && !room.Spots[7].gameObject.activeSelf,
             "damage hidden before tutorial");
-        Upgrade(true);Check(coins==0 && boost==0,"upgrade requires funds");noticeUntil=0;
+        OpenUpgrades();
+        Check(!shopOpen && coins==0 && gear.Total==0,"upgrade menu locked during training");
         yield return end;Photo("First-Start");
         Look(new(0,.02f,-1.84f),new(0,2.05f,-6.46f));
         yield return end;Photo("First-Closed");
@@ -96,6 +100,7 @@ public sealed partial class MuseumGame
         working=true;Sweep(FirstSweep,.62f);
         yield return new WaitForSeconds(.24f);yield return end;Photo("First-Sweep");
         Sweep(FirstSweep,1f);working=false;
+        Check(coins==0 && RoomPercent(1)==4,"first sweep adds progress but no coins");
         Check(Accident && opening && !gloveCamera.enabled,"sweeping triggers rookie mishap");
         mishap.Play();
         foreach(float cue in new[]{.59f,1.79f,1.91f,2.67f,3.27f,4.55f}){
@@ -114,16 +119,20 @@ public sealed partial class MuseumGame
                 yield return new WaitForSeconds(.32f);yield return end;Photo("First-Guide");
             }
             Interact();Check(!Full&&piece.Fitted,"practice installed "+piece.Order);
+            Check(Practice.Percent==(piece.Order+1)*20 && coins==(piece.Order==4?30:0),
+                "practice payout only at 100%, part "+piece.Order);
         }
         yield return new WaitForSeconds(.41f);
         Check(Practice.Complete&&lesson==Lesson.Wipe&&Blocked(),"repair unlocks last wipe only");
+        Check(!Grab(Practice.Parts[4]) && !Fit() && coins==30,"practice jar pays once");
         Look(new(-4.28f,.015f,1.44f),FirstWipe.transform.position);
         Check(targetSpot==FirstWipe,"tutorial last target");
         Sweep(FirstWipe,2f);Check(!FirstWipe.Finished,"broom cannot wipe");
         tool=MuseumTool.Cloth;working=true;noticeUntil=0;
         Sweep(FirstWipe,.61f);yield return new WaitForSeconds(.25f);yield return end;Photo("First-Wipe");
         Sweep(FirstWipe,1);working=false;
-        Check(lesson==Lesson.Unlocked&&Blocked()&&coins==110&&joined==5&&cleaned==2,"lesson reward and unlock");
+        Check(lesson==Lesson.Unlocked&&Blocked()&&coins==30&&joined==5&&cleaned==2&&RoomPercent(1)==25,
+            "lesson unlock keeps one jar reward at 7 of 28 tasks");
         BeginOpening();
         Check(opening&&room.Exhibits.Count==261 && room.Shards.Count==853,"all 261 present before earthquake");
         music.Play();
@@ -140,12 +149,21 @@ public sealed partial class MuseumGame
                 (shard.transform.position-shard.Home).sqrMagnitude<.0001f && MuseumPlan.At(shard.Home)==shard.Case.RoomId)
                 countOnFloor++;
         Check(countOnFloor==848,"848 fragments on both floors in home rooms");
-        Check(Practice.Complete && !FirstWipe.gameObject.activeSelf && !FirstSweep.gameObject.activeSelf && coins==110,
-            "first repair and cleaning survive quake");
+        Check(Practice.Complete && !FirstWipe.gameObject.activeSelf && !FirstSweep.gameObject.activeSelf && coins==30 &&
+            Practice.Percent==100 && RoomPercent(1)==25 && RoomPercent(0)==0 && RoomPercent(2)==0,
+            "first repair, earnings and cleaning survive quake");
         Check(CurrentRoom==0 && !Blocked(),"player handed off in lobby facing main hall");
         tool=MuseumTool.Broom;
         Aim();
         yield return new WaitForSeconds(.25f);yield return end;Photo("Start");
+        OpenUpgrades();
+        Check(shopOpen && coins==30 && gear.Total==0,"open equipment with first relic payout");
+        yield return end;
+        Check(fieldKit && fieldRookie && fieldJournal && fieldBlast && fieldPrizes && printType,
+            "book sheets, character poses, action art and Korean type present");
+        Photo("Upgrade-Start");
+        ShopPointer(ShopClose.center,true);
+        Check(!shopOpen && coins==30,"close button spends nothing");
 
         Look(new(0,.01f,-12.25f),new(0,3.45f,-32));yield return end;Photo("00-Lobby");
         previewMap=true;yield return end;Photo("00-Map");previewMap=false;
@@ -199,9 +217,9 @@ public sealed partial class MuseumGame
                 Look(new(0,0,-1.03f),c.Pin.position+Vector3.up*.57f);
                 Check(!c.Near && !Fit(),"distant fitting blocked");
                 Study(room.Cases[2],2);
-                Interact();Check(carried==piece&&joined==5&&coins==110,"wrong display rejected");
+                Interact();Check(carried==piece&&joined==5&&coins==30,"wrong display rejected");
                 Study(c,0);Interact();
-                Check(carried==piece&&joined==5&&coins==110,"wrong socket rejected");
+                Check(carried==piece&&joined==5&&coins==30,"wrong socket rejected");
                 noticeUntil=0;
                 yield return new WaitForSeconds(.3f);yield return end;Photo("04-WrongSlot");
             }
@@ -211,10 +229,10 @@ public sealed partial class MuseumGame
                 yield return new WaitForSeconds(.36f);
                 yield return end;Photo("Guide-"+n);
             }
-            int before=joined;
+            int before=joined,previousBalance=coins;
             Interact();
             Check(!carried&&piece.Fitted&&joined==before+1,"attach without workbench "+n);
-            Check(!Grab(piece)&&!Fit(),"no double pickup or payout");
+            Check(!Grab(piece)&&!Fit()&&coins==previousBalance+(c.Complete?30:0),"no double pickup or payout");
             if(n==7||n==6||c.Complete){
                 yield return new WaitForSeconds(.54f);
                 noticeUntil=0;Aim();yield return end;Photo("Fitted-"+n);
@@ -225,7 +243,7 @@ public sealed partial class MuseumGame
             Check(Vector3.Distance(p.Case.Pin.TransformPoint(p.Socket),p.transform.position)<.001f &&
                   Quaternion.Angle(p.transform.rotation,Quaternion.identity)<.01f,"seam aligned "+p.name);
         }
-        Check(!Reopened&&coins==270&&completed==3&&joined==15,"rewards correct, cleaning still required");
+        Check(!Reopened&&coins==90&&completed==3&&joined==15&&RoomPercent(1)==61,"rewards correct, cleaning still required");
         var spot=room.Spots[0];
         Clean(spot,MuseumTool.Cloth,3f);
         Check(!spot.Finished&&spot.Progress==0,"wrong tool blocked");
@@ -238,9 +256,15 @@ public sealed partial class MuseumGame
         Sweep(spot,2f);working=false;
         int count=cleaned;
         Clean(spot,tool,1);
-        Check(count==cleaned,"single clean payout");
-        Upgrade(false);
-        Check(boost==1&&coins==255,"fixed upgrade price and power");
+        Check(count==cleaned&&coins==90,"repeated cleaning gives no payment");
+        OpenUpgrades();
+        ShopPointer(StatSlot((int)Stat.Radius).center,true);
+        ShopPointer(StatSlot((int)Stat.Clean).center,false);
+        Check(selectedStat==(int)Stat.Radius && coins==90,"passing a sticker cannot change a purchase or spend");
+        ShopPointer(PurchaseBox(false).center,true);
+        Check(gear.Total==1&&gear[Stat.Radius]==1&&coins==60,"fixed radius upgrade price and power");
+        yield return new WaitForSeconds(.27f);yield return end;Photo("Upgrade-Fixed");
+        CloseUpgrades();
         foreach(var s in room.Spots){
             if(s.Finished||s.RoomId!=1)continue;
             tool=s.RequiredTool;
@@ -253,8 +277,13 @@ public sealed partial class MuseumGame
             if(tool==MuseumTool.Cloth){
                 if(s==room.Spots[6]){
                     int before=coins;
-                    Upgrade(true);
-                    Check(coins==before-30 && (boost==1||boost==4),"random upgrade range and price");
+                    OpenUpgrades();
+                    ShopPointer(StatSlot((int)Stat.Clean).center,true);
+                    ShopPointer(PurchaseBox(true).center,true);
+                    Check(coins==before-30 && gear[Stat.Radius]==1 && (gear[Stat.Clean]==0||gear[Stat.Clean]==3)
+                        && gear.Total==1+gear[Stat.Clean],"independent random cleaning upgrade");
+                    yield return new WaitForSeconds(.25f);yield return end;Photo("Upgrade-Gamble");
+                    CloseUpgrades();
                 }
                 noticeUntil=0;
                 yield return new WaitForSeconds(.33f);yield return end;Photo("06-Glass");
@@ -262,27 +291,61 @@ public sealed partial class MuseumGame
             Sweep(s,2f);
             if(s==room.Spots[3])Check(room.Spots[4].Finished,"multi-target sweep");
         }
-        Check(cleaned==7&&!Reopened,"workshop cleanup does not open broken museum");
+        Check(cleaned==7&&!Reopened&&coins==30&&RoomPercent(1)==79&&!FinishedRoom(1),
+            "workshop cleanup does not open broken museum or award the room early");
         yield return end;
         int done=0;
+        int testedRoom=-1;
+        var nextPhysicsStep=new WaitForFixedUpdate();
         foreach(var c in room.Exhibits){
             if(!c.Cut)continue;
+            if(c.RoomId!=testedRoom){
+                // Let PhysX process the previous room's disabled colliders before
+                // teleporting the test player and aiming in the next gallery.
+                testedRoom=c.RoomId;
+                yield return nextPhysicsStep;
+            }
             foreach(var piece in c.Parts){
                 bool demo=c.RoomId==10&&c.Id==10&&piece.Order==2||c.RoomId==18&&c.Id==10&&piece.Order==1;
-                if(!FindOnFloor(piece))throw new InvalidOperationException("pointer "+c.RoomId+" "+piece.name+" "+piece.Home);
+                if(!FindOnFloor(piece)){
+                    yield return nextPhysicsStep;
+                    if(!FindOnFloor(piece))throw new InvalidOperationException("pointer "+c.RoomId+" "+piece.name+" "+piece.Home);
+                    Debug.Log("Target resolved after physics step: "+c.RoomId+" "+piece.name);
+                }
                 if(demo){noticeUntil=0;yield return end;Photo("Name-"+c.RoomId);}
                 Interact();
                 if(carried!=piece||!StudyExhibit(c,piece))
                     throw new InvalidOperationException("guide "+c.RoomId+" "+piece.name+" "+piece.Order);
                 if(demo){noticeUntil=0;yield return new WaitForSeconds(.34f);yield return end;Photo("Match-"+c.RoomId);}
+                if(c.RoomId==10 && c.Id==12 && piece.Order==2){
+                    Check(c.Percent==67 && RoomPercent(10)==31,"two of three on artifact, ten of 32 in room");
+                    yield return new WaitForSeconds(.52f);
+                    noticeUntil=0;yield return end;Photo("Progress-Item");
+                    previewLedger=true;yield return end;Photo("Progress-List");previewLedger=false;
+                }
+                int previousBalance=coins;
                 Interact();
                 if(!piece.Fitted||carried)throw new InvalidOperationException("fit "+piece.name);
+                // Workshop ends with a relic. Every themed gallery still needs cleaning.
+                bool lastWorkshop=c.RoomId==1 && c.Id==11 && c.Complete;
+                int reward=(c.Complete?30:0)+(lastWorkshop?100:0);
+                if(coins!=previousBalance+reward || c.Percent!=Mathf.RoundToInt(100f*(piece.Order+1)/c.Parts.Length))
+                    throw new InvalidOperationException("relic reward or percent mismatch "+c.RoomId+" "+piece.name);
+                if(lastWorkshop){
+                    Check(FinishedRoom(1)&&RoomPercent(1)==100&&coins==previousBalance+130,
+                        "last workshop piece pays for both relic and room");
+                    yield return new WaitForSeconds(.48f);Aim();yield return end;Photo("Progress-Reward");
+                    Check(!Grab(piece)&&!Fit()&&coins==previousBalance+130,"room bonus cannot repeat on refit");
+                }
                 if(++done%32==0)yield return null;
             }
             Check(c.Complete,"restored "+c.RoomId+" "+c.Name);
         }
         yield return new WaitForSeconds(.45f);
         Check(cleaned==7&&joined==853&&completed==261&&!Reopened,"full collection still requires gallery cleaning");
+        Check(coins==261*30+100-2*30 && RoomPercent(2)==81 && !FinishedRoom(2),
+            "only workshop paid room bonus, all other exhibits await cleanup");
+        int[] cleanedByRoom=new int[MuseumPlan.AdditionalRooms+2];
         foreach(var s in room.Spots){
             if(s.RoomId==1)continue;
             tool=s.RequiredTool;
@@ -295,11 +358,49 @@ public sealed partial class MuseumGame
             if(s.RoomId==2||s.RoomId==18){
                 noticeUntil=0;yield return end;Photo("Work-"+s.RoomId+"-"+tool);
             }
+            int previousBalance=coins;
             Clean(s,tool,2);
+            int id=s.RoomId;
+            int tasks=++cleanedByRoom[id];
+            bool last=tasks==(id==0?12:6);
+            if(!s.Finished || FinishedRoom(id)!=last || (RoomPercent(id)==100)!=last || coins!=previousBalance+(last?100:0))
+                throw new InvalidOperationException("cleanup reward or completion mismatch "+id+" task "+tasks);
+            if(last){
+                Clean(s,tool,2);
+                Check(coins==previousBalance+100,"cleaning completes area "+id+" for 100 only once");
+            }
+            if(id==14 && tasks==3){
+                previewMap=true;yield return end;Photo("Progress-Map");previewMap=false;
+            }
             if(cleaned%20==0)yield return null;
         }
         Check(cleaned==211&&joined==853&&completed==261&&Reopened,"all 261 exhibits repaired and 211 messes cleaned, reopened");
+        Check(coins==261*30+34*100-2*30,"final balance equals 261 artifacts and 34 areas minus two upgrades");
         Look(new(0,.02f,-.14f),new(0,1.74f,4.25f));
         yield return new WaitForSeconds(1.35f);yield return end;Photo("07-Open");
+
+        // Spend run earnings through the same model after the full-balance assertion.
+        void TrainTo(Stat stat,int target){
+            while(gear[stat]<target)
+                if(!gear.TryBuy(stat,false,ref coins,out _))throw new InvalidOperationException("unable to train "+stat);
+        }
+        Look(new(0,.01f,-12.25f),new(0,3.45f,-32));
+        int[] example={34,46,25,17,38,12};
+        for(int i=0;i<example.Length;i++)TrainTo((Stat)i,example[i]);
+        OpenUpgrades();
+        ShopPointer(StatSlot(2).center,true);
+        ShopPointer(PurchaseBox(true).center,false);
+        Check(shopOpen && hotButton==1 && selectedStat==2,"hover shows potential lucky result");
+        yield return end;Photo("Upgrade-Panel");
+        for(int i=0;i<UpgradeBook.Count;i++)TrainTo((Stat)i,i==5?59:60);
+        ShopPointer(StatSlot(5).center,true);
+        ShopPointer(PurchaseBox(false).center,true);
+        int wallet=coins;
+        ShopPointer(PurchaseBox(true).center,true);
+        Check(gear.Total==360 && wallet==coins && wallet>=0,"all stats reachable with real earnings and max protected");
+        ShopPointer(PurchaseBox(false).center,false);
+        yield return new WaitForSeconds(.79f);
+        yield return end;Photo("Upgrade-Max");
+        CloseUpgrades();
     }
 }
