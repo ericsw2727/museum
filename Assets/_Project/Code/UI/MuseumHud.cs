@@ -88,7 +88,7 @@ public sealed partial class MuseumGame
     void OnGUI()
     {
         if(icons==null||Event.current.type!=EventType.Repaint)return;
-        if(lettering==null){LoadFieldKit();lettering=new GUIStyle(){font=InterfaceFont};}
+        lettering??=new GUIStyle(){font=InterfaceFont};
         var prev=GUI.matrix;
         float k=HudScale;
         W=Screen.width/k;H=Screen.height/k;
@@ -127,8 +127,11 @@ public sealed partial class MuseumGame
                 DrawExhibitProgress();
                 SnapFlash();
                 if(targetSpot&&!targetSpot.Finished&&!Full&&targetSpot.RequiredTool==tool){
-                    Panel(cx-66,cy+22,132,13,Cocoa,7);
-                    if(targetSpot.Progress>0)Panel(cx-63,cy+25,126*targetSpot.Progress,7,Sea,4);
+                    if(targetSpot.RoomId==OceanId)OceanMeter(cx,cy,targetSpot.Progress);
+                    else{
+                        Panel(cx-66,cy+22,132,13,Cocoa,7);
+                        if(targetSpot.Progress>0)Panel(cx-63,cy+25,126*targetSpot.Progress,7,Sea,4);
+                    }
                 }
                 Hint(ContextHint(),H-119,aligned?Sea:Vanilla);
                 if(Time.time<noticeUntil)Hint(notice,Mathf.Max(132,H*.20f),Honey);
@@ -156,7 +159,8 @@ public sealed partial class MuseumGame
                 Label(20,H-54,363,36,Training?"WASD 이동   ·   마우스 시점   ·   T 조각 회수":"WASD 이동   ·   M 안내도   ·   T 회수   ·   H 안내",14,Vanilla,true);
             }
         }
-        if(Time.time<rewardUntil)DrawReward();
+        if(!Reopened)DrawOceanFeedback();
+        if(Time.time<rewardUntil&&!OceanPaying)DrawReward();
         GUI.matrix=prev;
     }
 }

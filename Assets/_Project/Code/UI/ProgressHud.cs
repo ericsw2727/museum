@@ -58,7 +58,8 @@ public sealed partial class MuseumGame
         Panel(x+31,y-25,138,35,FieldInk,5);
         Panel(x+34,y-22,132,30,FieldGold,3);
         Label(x+34,y-23,132,32,"복원 작업 일지",18,FieldInk,true);
-        CrewStamp(FinishedRoom(id)?1:0,x+31,y+17,73,73);
+        if(id==OceanId&&roomPaid[id])Medal(x+66,y+53,84);
+        else CrewStamp(FinishedRoom(id)?1:0,x+31,y+17,73,73);
         Label(x+114,y+16,344,47,MuseumPlan.Sign(id),29,FieldInk);
         Label(x+473,y+18,119,39,"공간 완성도",18,FieldTeal,true);
         Label(x+595,y+14,99,46,RoomPercent(id)+"%",32,FieldTeal,true);

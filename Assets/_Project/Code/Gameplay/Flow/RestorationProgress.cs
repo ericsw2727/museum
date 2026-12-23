@@ -36,7 +36,8 @@ public sealed partial class MuseumGame
         rewardTitle=exhibit!=null?exhibit.Name+" 100%":null;
         rewardRoom=bonus?MuseumPlan.Title(id)+" 100%":null;
         rewardUntil=Time.time+(bonus?2.65f:1.95f);
-        if(bonus)sound.Play("upgrade");
+        if(id==OceanId)OceanReward(exhibit,bonus);
+        else if(bonus)sound.Play("upgrade");
         return bonus;
     }
 }

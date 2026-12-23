@@ -18,7 +18,7 @@ public sealed class CleanupSpot : MonoBehaviour
         public int first, end;
         public Vector3 pivot;
         public float start;
-        public bool sparkle;
+        public bool sparkle, flat;
     }
 
     private readonly List<Fragment> fragments = new();
@@ -28,7 +28,9 @@ public sealed class CleanupSpot : MonoBehaviour
     private Mesh mesh;
     private Vector3[] animated;
     private BoxCollider target;
-    private float finishTime;
+    private float finishTime, lastStroke;
+    private OceanWash wash;
+    private Transform oceanSurface;
     private bool Floor => RequiredTool == MuseumTool.Broom;
     private static Material rubble, stains;
     private const int BaseColors = 12;
@@ -56,6 +58,11 @@ public sealed class CleanupSpot : MonoBehaviour
     {
         if (!gameObject.activeInHierarchy || Finished || tool != RequiredTool || seconds <= 0) return false;
         Progress = Mathf.Clamp01(Progress + seconds / (Floor ? 1.25f : 1.45f));
+        if (oceanSurface)
+        {
+            wash ??= new OceanWash(oceanSurface, Floor);
+            lastStroke = Time.time;
+        }
         enabled = true;
         if (!Finished) return false;
         target.enabled = false;
@@ -65,6 +72,11 @@ public sealed class CleanupSpot : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (wash != null)
+        {
+            UpdateOcean();
+            return;
+        }
         float t = (Time.time - finishTime) / .45f;
         if (Finished && t >= 1)
         {
@@ -94,8 +106,46 @@ public sealed class CleanupSpot : MonoBehaviour
         enabled = Finished;
     }
 
+    // The ocean room's mesh deformation is purely cosmetic. The collider, elapsed
+    // cleaning time and one-shot completion still belong to the original spot.
+    private void UpdateOcean()
+    {
+        float burst = Finished ? (Time.time - finishTime) / OceanWash.BurstTime : -1;
+        if (burst >= 1)
+        {
+            gameObject.SetActive(false);
+            return;
+        }
+        float strength = 1 - Mathf.SmoothStep(0,1,(Time.time - lastStroke - .075f)/.18f);
+        if (Floor)
+        {
+            foreach (var f in fragments)
+            {
+                var pose = wash.Gather(f.pivot, f.flat, Progress, strength);
+                for (int i = f.first; i < f.end; i++)
+                    animated[i] = pose.MultiplyPoint3x4(points[i] - f.pivot);
+            }
+        }
+        else
+        {
+            // Project wiped vertices onto the same slanted edge as the foam.
+            // A fully cleaned triangle has zero area, including partially erased prints.
+            for (int i = 0; i < points.Count; i++)
+            {
+                var p = points[i];
+                float edge = OceanWash.WipeX(Progress,p.z);
+                animated[i] = new Vector3(Mathf.Max(p.x,edge),p.y,p.z);
+            }
+        }
+        mesh.vertices = animated;
+        if (Floor && !Finished) mesh.RecalculateNormals();
+        wash.Draw(Progress,strength,burst);
+        enabled = Finished || strength > 0;
+    }
+
     private void OnDestroy()
     {
+        wash?.Dispose();
         if (mesh) Destroy(mesh);
     }
 
@@ -138,7 +188,8 @@ public sealed class CleanupSpot : MonoBehaviour
         else Smudge();
 
         int visible = points.Count;
-        for (int i = 0; i < 7; i++)
+        if (RoomId == 10) oceanSurface = visual.transform;
+        for (int i = 0; i < (oceanSurface ? 0 : 7); i++)
         {
             Vector3 center = new((i-3) * (Floor ? .17f : .117f), Floor ? Range(.08f,.24f) : .022f, Range(-.19f,.19f));
             float radius = Range(.037f,.092f);
@@ -201,11 +252,11 @@ public sealed class CleanupSpot : MonoBehaviour
         Triangle(a,c,d,color);
     }
 
-    private void Group(int first, Vector3 center)
+    private void Group(int first, Vector3 center, bool flat = false)
     {
         float x = center.x / (Floor ? 1.25f : .81f);
         float start = .38f + x*.71f + Range(-.09f,.09f);
-        fragments.Add(new Fragment { first=first, end=points.Count, pivot=center, start=Mathf.Clamp(start,0,.76f) });
+        fragments.Add(new Fragment { first=first, end=points.Count, pivot=center, flat=flat, start=Mathf.Clamp(start,0,.76f) });
     }
 
     private void Dab(Vector3 center, float width, float length, int color, float angle=0, float roughness=.2f)
@@ -222,7 +273,7 @@ public sealed class CleanupSpot : MonoBehaviour
             Triangle(center,center+p,center+previous,color);
             previous = p;
         }
-        Group(first,center);
+        Group(first,center,true);
     }
 
     private void Pile()

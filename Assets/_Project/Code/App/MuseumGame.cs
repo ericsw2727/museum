@@ -42,6 +42,8 @@ public sealed partial class MuseumGame : MonoBehaviour
     void Start()
     {
         testing=Array.IndexOf(Environment.GetCommandLineArgs(),"-museumSmokeTest")>=0;
+        bool oceanPreview=OceanMode(out var capture,out var stills);
+        testing|=oceanPreview;
         room=new MuseumRoom(transform,testing?20261218:Environment.TickCount);
         InitializeProgress();
         CreatePlayer();
@@ -49,7 +51,10 @@ public sealed partial class MuseumGame : MonoBehaviour
         sound=new GalleryAudio(eyes.transform);
         icons=new MuseumIcons();
         foreach(var p in room.Shards)p.OnBump=OnBump;
+        LoadFieldKit();
+        InitOcean();
         BeginLesson();
+        if(oceanPreview){StartCoroutine(OceanPreview(capture,stills));return;}
         if(Array.IndexOf(Environment.GetCommandLineArgs(),"-museumFilm")>=0){
             testing=true;StartCoroutine(RecordOpening());
         }else if(testing) StartCoroutine(RunChecks());
@@ -114,12 +119,7 @@ public sealed partial class MuseumGame : MonoBehaviour
         Aim();
         if(Input.GetKeyDown(KeyCode.E))Interact();
         if(!waitForRelease&&Input.GetMouseButton(0)&&!Full&&targetSpot&&targetSpot.RequiredTool==tool&&!targetSpot.Finished){
-            working=true;
-            if(Time.time>=nextStroke){
-                sound.Play(tool==MuseumTool.Broom?"sweep":"wipe");
-                nextStroke=Time.time+.246f;
-            }
-            Sweep(targetSpot,Time.deltaTime);
+            ScrubTarget(targetSpot,Time.deltaTime);
         }
         if(carried && (Input.GetMouseButtonDown(1)||Input.GetKeyDown(KeyCode.Q)))Release(Input.GetMouseButtonDown(1));
 
@@ -134,7 +134,8 @@ public sealed partial class MuseumGame : MonoBehaviour
         hands.localPosition=new Vector3(0,-.282f,.92f)+offset;
         hands.localRotation=Quaternion.Euler(0,0,Mathf.Sin((Time.time-wrong)*49)*Mathf.Clamp01(1-(Time.time-wrong)*3)*9);
         float lower=Mathf.InverseLerp(-6f,-9f,controller.transform.position.z);
-        crew.Tick(tool,working,Full,moving,Reopened,offset,lower);
+        var contact=working && targetSpot && targetSpot.RoomId==OceanId?targetSpot:null;
+        crew.Tick(tool,working,Full,moving,Reopened,offset,lower,contact);
     }
 
     void Move()
@@ -235,7 +236,9 @@ public sealed partial class MuseumGame : MonoBehaviour
         float yaw=piece.Case.Cut?0:piece.Case.Id==2?0:piece.Order==1?-50:piece.Order==3?50:0;
         piece.transform.localRotation=Quaternion.Euler(10,yaw,0);
         Layer(piece.transform,HandsLayer);
-        sound.Play("grab");noticeUntil=rewardUntil=0;
+        if(!fastForwardOcean)sound.Play("grab");
+        noticeUntil=0;
+        if(!OceanPaying)rewardUntil=0;
         return true;
     }
 
@@ -273,7 +276,10 @@ public sealed partial class MuseumGame : MonoBehaviour
             completed++;
             AwardCompletion(station.RoomId,station);
         }
-        StartCoroutine(Snap(piece,from,rotation,done));
+        if(station.RoomId==OceanId){
+            if(!fastForwardOcean)StartCoroutine(OceanSnap(piece,from,rotation,done));
+            else CheckOpening();
+        }else StartCoroutine(Snap(piece,from,rotation,done));
         return true;
     }
     IEnumerator Snap(RelicPiece piece,Vector3 from,Quaternion rot,bool done)
@@ -294,6 +300,17 @@ public sealed partial class MuseumGame : MonoBehaviour
         sound.Play(done?"place":"snap");
         CheckOpening();
     }
+    void ScrubTarget(CleanupSpot spot,float seconds)
+    {
+        working=true;
+        if(Time.time>=nextStroke){
+            if(spot.RoomId==OceanId)tide.Play(tool==MuseumTool.Broom?"brush":"wipe");
+            else sound.Play(tool==MuseumTool.Broom?"sweep":"wipe");
+            nextStroke=Time.time+.246f;
+        }
+        Sweep(spot,seconds);
+    }
+
     void Sweep(CleanupSpot spot,float seconds)
     {
         float dt=seconds*gear.CleanRate;
@@ -308,8 +325,10 @@ public sealed partial class MuseumGame : MonoBehaviour
     {
         if(!spot.gameObject.activeInHierarchy||!spot.Apply(selected,seconds))return;
         cleaned++;swept[spot.RoomId]++;
-        sound.Play("clean");
-        if(!AwardCompletion(spot.RoomId,null))Notify("말끔해요!");
+        bool sea=spot.RoomId==OceanId;
+        if(sea)OceanClean(spot);
+        else sound.Play("clean");
+        if(!AwardCompletion(spot.RoomId,null)&&!sea)Notify("말끔해요!");
         CheckOpening();
     }
     void CheckOpening()
@@ -326,6 +345,7 @@ public sealed partial class MuseumGame : MonoBehaviour
         Cursor.visible=!locked;
     }
     void OnDestroy(){
+        DisposeOcean();
         ClearOpening();door?.Dispose();Lock(false);room?.Dispose();crew?.Dispose();icons?.Dispose();
     }
 }
