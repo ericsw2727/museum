@@ -1,0 +1,46 @@
+경로,만든 사람,방법,도구와 버전,사용 조건,날짜,날짜 기준,근거
+Assets/Resources/Art/Celadon.png,유성원 (등록),생성형 AI,OpenAI ChatGPT (gpt-image),생성 당시 OpenAI 약관 확인 필요,2026-12-18,PNG 생성일,Tools/TexturePrompts.md
+Assets/Resources/Art/Garden.png,유성원 (등록),생성형 AI,OpenAI ChatGPT (gpt-image),생성 당시 OpenAI 약관 확인 필요,2026-12-18,PNG 생성일,Tools/TexturePrompts.md
+Assets/Resources/Art/Kraft.png,유성원 (등록),생성형 AI,OpenAI ChatGPT (gpt-image),생성 당시 OpenAI 약관 확인 필요,2026-12-18,PNG 생성일,Tools/TexturePrompts.md
+Assets/Resources/Art/Mural.png,유성원 (등록),생성형 AI,OpenAI ChatGPT (gpt-image),생성 당시 OpenAI 약관 확인 필요,2026-12-18,PNG 생성일,Tools/TexturePrompts.md
+Assets/Resources/Art/Porcelain.png,유성원 (등록),생성형 AI,OpenAI ChatGPT (gpt-image),생성 당시 OpenAI 약관 확인 필요,2026-12-18,PNG 생성일,Tools/TexturePrompts.md
+Assets/Resources/FieldKit/Blast.png,유성원 (등록),생성형 AI,OpenAI ChatGPT (gpt-image),생성 당시 OpenAI 약관 확인 필요,2026-12-22,PNG 생성일,Tools/FieldKitPrompts.md
+Assets/Resources/FieldKit/Journal.png,유성원 (등록),생성형 AI,OpenAI ChatGPT (gpt-image),생성 당시 OpenAI 약관 확인 필요,2026-12-22,PNG 생성일,Tools/FieldKitPrompts.md
+Assets/Resources/FieldKit/Kit.png,유성원 (등록),생성형 AI,OpenAI ChatGPT (gpt-image),생성 당시 OpenAI 약관 확인 필요,2026-12-22,PNG 생성일,Tools/FieldKitPrompts.md
+Assets/Resources/FieldKit/Prizes.png,유성원 (등록),생성형 AI,OpenAI ChatGPT (gpt-image),생성 당시 OpenAI 약관 확인 필요,2026-12-22,PNG 생성일,Tools/FieldKitPrompts.md
+Assets/Resources/FieldKit/Rookie.png,유성원 (등록),생성형 AI,OpenAI ChatGPT (gpt-image),생성 당시 OpenAI 약관 확인 필요,2026-12-22,PNG 생성일,Tools/FieldKitPrompts.md
+Assets/Resources/FieldKit/WhaleMedal.png,유성원 (등록),생성형 AI,OpenAI ChatGPT (gpt-image),생성 당시 OpenAI 약관 확인 필요,2026-12-23,PNG 생성일,Tools/TidePrompts.md
+Assets/Resources/Foley/bonk.wav,유성원 (등록),직접 제작 (음향 합성),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/Gameplay/Audio/GalleryAudio.cs
+Assets/Resources/Foley/clean.wav,유성원 (등록),직접 제작 (음향 합성),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/Gameplay/Audio/GalleryAudio.cs
+Assets/Resources/Foley/grab.wav,유성원 (등록),직접 제작 (음향 합성),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/Gameplay/Audio/GalleryAudio.cs
+Assets/Resources/Foley/miss.wav,유성원 (등록),직접 제작 (음향 합성),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/Gameplay/Audio/GalleryAudio.cs
+Assets/Resources/Foley/open.wav,유성원 (등록),직접 제작 (음향 합성),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/Gameplay/Audio/GalleryAudio.cs
+Assets/Resources/Foley/place.wav,유성원 (등록),직접 제작 (음향 합성),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/Gameplay/Audio/GalleryAudio.cs
+Assets/Resources/Foley/snap.wav,유성원 (등록),직접 제작 (음향 합성),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/Gameplay/Audio/GalleryAudio.cs
+Assets/Resources/Foley/sweep.wav,유성원 (등록),직접 제작 (음향 합성),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/Gameplay/Audio/GalleryAudio.cs
+Assets/Resources/Foley/sweepBack.wav,유성원 (등록),직접 제작 (음향 합성),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/Gameplay/Audio/GalleryAudio.cs
+Assets/Resources/Foley/throw.wav,유성원 (등록),직접 제작 (음향 합성),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/Gameplay/Audio/GalleryAudio.cs
+Assets/Resources/Foley/upgrade.wav,유성원 (등록),직접 제작 (음향 합성),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/Gameplay/Audio/GalleryAudio.cs
+Assets/Resources/Foley/wipe.wav,유성원 (등록),직접 제작 (음향 합성),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/Gameplay/Audio/GalleryAudio.cs
+Assets/Resources/Foley/wipeBack.wav,유성원 (등록),직접 제작 (음향 합성),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/Gameplay/Audio/GalleryAudio.cs
+Assets/Resources/Lettering/Jua-Regular.ttf,The BM JUA Project Authors,무료 배포,Jua Regular 1.001,SIL OFL 1.1 (저작권 및 라이선스 동봉),2026-12-29,Git 1fb4d2c,Assets/StreamingAssets/ThirdParty/Jua-OFL.txt
+Assets/Resources/Stamps/box.png,유성원 (등록),직접 제작 (코드 드로잉),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/UI/MuseumIcons.cs
+Assets/Resources/Stamps/broom.png,유성원 (등록),직접 제작 (코드 드로잉),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/UI/MuseumIcons.cs
+Assets/Resources/Stamps/check.png,유성원 (등록),직접 제작 (코드 드로잉),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/UI/MuseumIcons.cs
+Assets/Resources/Stamps/cloth.png,유성원 (등록),직접 제작 (코드 드로잉),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/UI/MuseumIcons.cs
+Assets/Resources/Stamps/coin.png,유성원 (등록),직접 제작 (코드 드로잉),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/UI/MuseumIcons.cs
+Assets/Resources/Stamps/jar.png,유성원 (등록),직접 제작 (코드 드로잉),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/UI/MuseumIcons.cs
+Assets/Resources/Stamps/sparkle.png,유성원 (등록),직접 제작 (코드 드로잉),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/UI/MuseumIcons.cs
+Assets/Resources/Stamps/star.png,유성원 (등록),직접 제작 (코드 드로잉),Unity 6000.6.3f1 (프로젝트 기준),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-21,Git a05b178,Assets/_Project/Code/UI/MuseumIcons.cs
+Assets/Resources/TideAudio/brush.wav,유성원 (등록),직접 제작 (음향 합성),Python + NumPy + SciPy (버전 미기재),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-29,Git 1fb4d2c,Tools/TideFoley.py
+Assets/Resources/TideAudio/brushBack.wav,유성원 (등록),직접 제작 (음향 합성),Python + NumPy + SciPy (버전 미기재),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-29,Git 1fb4d2c,Tools/TideFoley.py
+Assets/Resources/TideAudio/clean.wav,유성원 (등록),직접 제작 (음향 합성),Python + NumPy + SciPy (버전 미기재),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-29,Git 1fb4d2c,Tools/TideFoley.py
+Assets/Resources/TideAudio/coin.wav,유성원 (등록),직접 제작 (음향 합성),Python + NumPy + SciPy (버전 미기재),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-29,Git 1fb4d2c,Tools/TideFoley.py
+Assets/Resources/TideAudio/coinHigh.wav,유성원 (등록),직접 제작 (음향 합성),Python + NumPy + SciPy (버전 미기재),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-29,Git 1fb4d2c,Tools/TideFoley.py
+Assets/Resources/TideAudio/coinMid.wav,유성원 (등록),직접 제작 (음향 합성),Python + NumPy + SciPy (버전 미기재),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-29,Git 1fb4d2c,Tools/TideFoley.py
+Assets/Resources/TideAudio/display.wav,유성원 (등록),직접 제작 (음향 합성),Python + NumPy + SciPy (버전 미기재),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-29,Git 1fb4d2c,Tools/TideFoley.py
+Assets/Resources/TideAudio/pull.wav,유성원 (등록),직접 제작 (음향 합성),Python + NumPy + SciPy (버전 미기재),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-29,Git 1fb4d2c,Tools/TideFoley.py
+Assets/Resources/TideAudio/room.wav,유성원 (등록),직접 제작 (음향 합성),Python + NumPy + SciPy (버전 미기재),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-29,Git 1fb4d2c,Tools/TideFoley.py
+Assets/Resources/TideAudio/snap.wav,유성원 (등록),직접 제작 (음향 합성),Python + NumPy + SciPy (버전 미기재),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-29,Git 1fb4d2c,Tools/TideFoley.py
+Assets/Resources/TideAudio/wipe.wav,유성원 (등록),직접 제작 (음향 합성),Python + NumPy + SciPy (버전 미기재),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-29,Git 1fb4d2c,Tools/TideFoley.py
+Assets/Resources/TideAudio/wipeBack.wav,유성원 (등록),직접 제작 (음향 합성),Python + NumPy + SciPy (버전 미기재),프로젝트 자체 제작 · 별도 이용허락 미기재,2026-12-29,Git 1fb4d2c,Tools/TideFoley.py
