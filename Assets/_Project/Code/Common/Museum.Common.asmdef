@@ -1,0 +1,9 @@
+{
+  "name": "Museum.Common",
+  "rootNamespace": "Museum.Common",
+  "references": [],
+  "overrideReferences": true,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "noEngineReferences": true
+}

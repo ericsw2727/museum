@@ -103,7 +103,7 @@ public interface ICampaign
 
 | 카드 | 만드는 것 | 먼저 끝낼 것 | 고칠 곳 | 끝났다는 증거 |
 |---|---|---|---|---|
-| 24-1 | `Core`, `Common`, 단위 시험의 asmdef | 31-1, 32-1 | `Core`, `Common`, `Tests` | `Core`에서 `UnityEngine`을 쓰면 컴파일 오류 |
+| 24-1 | `Core`, `Common`, 단위 시험의 asmdef | 31-1, 32-1 | `Core`, `Common`, `Tests/EditMode`, `Packages`(Unity Test Framework) | `Core`에서 `UnityEngine`을 쓰면 컴파일 오류 |
 | 24-2 | uGUI, TextMesh Pro 추가 | 24-1 | `Packages` | 빈 화면 하나가 빌드에서 보임 |
 | 24-3 | 이동, 조준, 작업 분리 | 24-1 | `Gameplay`, `App` | 기존 자동 검사 통과 |
 | 24-4 | 월드, 단계, 소리 분리 | 24-3 | `App`, `World`, `Gameplay` | `MuseumGame.cs` 200줄 이하. 자동 검사 통과 |

@@ -2,14 +2,20 @@
 
 사용법은 [31장](../Design/31-work-order-and-handoff.md)에 있다. 한 번에 한 명씩 맡고, `main`에 반영된 인계 내용을 기준으로 이어받는다.
 
-- 담당자:
+- 담당자: 황유민
 - 카드: [24-1 `Core`, `Common`, 단위 시험의 asmdef](../Design/24-code-structure.md#9-작업-카드와-완료-조건)
 - 브랜치: client/24-1
 - 끝난 것: 32-1 [PR #8](https://github.com/ericsw2727/museum/pull/8)에서 [Windows 빌드와 자동 검사 기록](32-1-windows.md)을, 22-2 [PR #9](https://github.com/ericsw2727/museum/pull/9)에서 [에셋 출처 목록](../Assets/SOURCES.csv)과 [대조 절차](../Assets/README.md#누락과-중복-확인)를 추가했다.
-- 하던 것: 없음. 24-1은 시작 전이다.
-- 다음 할 일: 최신 `main`에서 [24장](../Design/24-code-structure.md)을 읽고 `client/24-1` 브랜치를 만들어 담당자와 작업 순서를 이 파일에 적는다.
-- 막힌 것: 24-1 시작을 막는 항목 없음.
-- 검사: 기준 커밋 `6fd1ebe`로 빌드와 `Tools/TestGallery.ps1`을 3회 실행해 모두 종료 코드 0. 출처 목록 85개 경로 일치, 누락과 중복 0건.
+- 하던 것: `d6c0feb`에서 24-1 시작. 독립 어셈블리 두 개를 추가했다.
+- 다음 할 일: Unity Test Framework를 추가하고 EditMode 시험을 실행할 수 있게 한다.
+- 막힌 것: 이 PC에서 Unity 6000.6.3f1 에디터를 찾지 못했다.
+- 검사: Roslyn으로 각 모듈을 따로 컴파일했다. 두 asmdef의 엔진 및 외부 참조 차단 설정, .meta 누락과 GUID 중복도 검사했다. 모두 통과했다.
+
+## 24-1 작업 순서
+
+1. [x] Core와 Common을 독립 어셈블리로 만들고 각각 컴파일한다.
+2. [ ] 기존 자동 완주 코드는 그대로 두고 EditMode 단위 시험을 연결한다.
+3. [ ] Core에서 UnityEngine 참조를 거부하는지 검사하고 재현 절차를 남긴다.
 
 ## 32-1 인계 기록
 
