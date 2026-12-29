@@ -5,17 +5,34 @@
 - 담당자: 황유민
 - 카드: [24-1 `Core`, `Common`, 단위 시험의 asmdef](../Design/24-code-structure.md#9-작업-카드와-완료-조건)
 - 브랜치: client/24-1
-- 끝난 것: 32-1 [PR #8](https://github.com/ericsw2727/museum/pull/8)에서 [Windows 빌드와 자동 검사 기록](32-1-windows.md)을, 22-2 [PR #9](https://github.com/ericsw2727/museum/pull/9)에서 [에셋 출처 목록](../Assets/SOURCES.csv)과 [대조 절차](../Assets/README.md#누락과-중복-확인)를 추가했다.
-- 하던 것: `715429c`에서 Core와 Common을 분리했다. 이번 단계에서 `Tests/EditMode`만 에디터 전용 시험 어셈블리로 지정했다.
-- 다음 할 일: 참조 제약을 확인하는 시험을 추가하고 UnityEngine 참조가 있는 코드와 없는 코드를 대조한다.
-- 막힌 것: 이 PC에서 Unity 6000.6.3f1 에디터를 찾지 못했다.
-- 검사: Unity 6000.6.3f1 내장 Test Framework 1.8.0 및 NUnit 2.1.0의 패키지 명세와 잠금 파일을 대조했다. 에디터 배포본의 참조 DLL과 .NET Standard 2.1로 Core, Common, 기존 런타임 55개 및 에디터 3개 파일의 Roslyn 컴파일을 확인했다.
+- 끝난 것: `715429c`에서 Core와 Common을 분리하고 `9009313`에서 EditMode 시험 환경을 구성했다. [기존 완료 기록](DONE.md)은 병합 기준으로 관리한다.
+- 하던 것: 24-1의 구현과 Roslyn 검사를 마쳤다. Unity 에디터 검증과 팀 검토는 남아 있다.
+- 다음 할 일: Unity 6000.6.3f1에서 아래 재현 절차를 실행해 결과를 남긴다.
+- 막힌 것: 이 PC에는 Unity 에디터가 설치되어 있지 않아 EditMode 실행, Windows 빌드 및 자동 완주는 안 함.
+- 검사: 기존 게임 코드와 새 시험 코드가 컴파일됐다. Core에서 UnityEngine을 사용하는 대조 시험은 예상대로 CS0246으로 실패했다.
 
 ## 24-1 작업 순서
 
 1. [x] Core와 Common을 독립 어셈블리로 만들고 각각 컴파일한다.
 2. [x] 기존 자동 완주 코드는 그대로 두고 EditMode 단위 시험을 연결한다. `MuseumGame`의 partial 선언 20개가 모두 기존 어셈블리에 남는다.
-3. [ ] Core에서 UnityEngine 참조를 거부하는지 검사하고 재현 절차를 남긴다.
+3. [x] Core에서 UnityEngine 참조를 거부하는지 Roslyn으로 검사하고 Unity 재현 절차를 남긴다.
+
+### 24-1 검사 기록
+
+- Unity 6000.6.3f1 배포본의 Test Framework 1.8.0 및 NUnit 2.1.0 패키지 명세와 잠금 파일을 대조했다. 새 파일의 .meta 누락과 GUID 중복은 없었다.
+- 배포본의 참조 DLL과 .NET Standard 2.1을 사용해 Roslyn으로 Core, Common, 기존 런타임 55개, 에디터 3개, EditMode 시험 1개 파일을 각각 해당 어셈블리로 컴파일했다. 생성된 Core와 Common DLL은 모두 `netstandard`만 참조했다. 에디터 및 NUnit 참조를 뺀 런타임 컴파일도 통과했다.
+- 별도 폴더에서 같은 Core 소스에 `typeof(UnityEngine.Vector3)`를 추가했다. 엔진 DLL을 참조하면 종료 코드 0, asmdef의 `noEngineReferences`에 따라 엔진 DLL을 제외하면 CS0246 한 건과 종료 코드 1을 확인했다. 이 검사는 Unity가 참조를 구성하는 과정까지 검증하지 않는다.
+
+### Unity에서 남은 확인
+
+1. 프로젝트 복사본에서 Unity 6000.6.3f1을 열고 Test Runner의 EditMode 탭에서 `Museum.Tests.EditMode`를 실행한다. [시험 5건](../../Assets/_Project/Code/Tests/EditMode/AssemblyBoundaryTests.cs)은 Core와 Common의 에디터 및 플레이어 참조 4건과 시험 어셈블리의 플레이어 제외 1건이다.
+2. 복사본의 `Assets/_Project/Code/Core/Probe.cs`에 아래 한 줄을 저장한다. 이 파일에서 UnityEngine을 찾지 못해 CS0246이 발생하는지 확인한다. Project 창에서 Probe.cs를 삭제하고 컴파일 오류가 사라지는지 확인한다.
+
+   ```csharp
+   internal static class Probe { internal static System.Type Value => typeof(UnityEngine.Vector3); }
+   ```
+
+3. [32-1 재현 절차](32-1-windows.md#재현-절차)를 이 브랜치에 적용해 Windows 빌드와 자동 완주 결과를 기록한다.
 
 ## 32-1 인계 기록
 
