@@ -6,15 +6,15 @@
 - 카드: [24-1 `Core`, `Common`, 단위 시험의 asmdef](../Design/24-code-structure.md#9-작업-카드와-완료-조건)
 - 브랜치: client/24-1
 - 끝난 것: 32-1 [PR #8](https://github.com/ericsw2727/museum/pull/8)에서 [Windows 빌드와 자동 검사 기록](32-1-windows.md)을, 22-2 [PR #9](https://github.com/ericsw2727/museum/pull/9)에서 [에셋 출처 목록](../Assets/SOURCES.csv)과 [대조 절차](../Assets/README.md#누락과-중복-확인)를 추가했다.
-- 하던 것: `d6c0feb`에서 24-1 시작. 독립 어셈블리 두 개를 추가했다.
-- 다음 할 일: Unity Test Framework를 추가하고 EditMode 시험을 실행할 수 있게 한다.
+- 하던 것: `715429c`에서 Core와 Common을 분리했다. 이번 단계에서 `Tests/EditMode`만 에디터 전용 시험 어셈블리로 지정했다.
+- 다음 할 일: 참조 제약을 확인하는 시험을 추가하고 UnityEngine 참조가 있는 코드와 없는 코드를 대조한다.
 - 막힌 것: 이 PC에서 Unity 6000.6.3f1 에디터를 찾지 못했다.
-- 검사: Roslyn으로 각 모듈을 따로 컴파일했다. 두 asmdef의 엔진 및 외부 참조 차단 설정, .meta 누락과 GUID 중복도 검사했다. 모두 통과했다.
+- 검사: Unity 6000.6.3f1 내장 Test Framework 1.8.0 및 NUnit 2.1.0의 패키지 명세와 잠금 파일을 대조했다. 에디터 배포본의 참조 DLL과 .NET Standard 2.1로 Core, Common, 기존 런타임 55개 및 에디터 3개 파일의 Roslyn 컴파일을 확인했다.
 
 ## 24-1 작업 순서
 
 1. [x] Core와 Common을 독립 어셈블리로 만들고 각각 컴파일한다.
-2. [ ] 기존 자동 완주 코드는 그대로 두고 EditMode 단위 시험을 연결한다.
+2. [x] 기존 자동 완주 코드는 그대로 두고 EditMode 단위 시험을 연결한다. `MuseumGame`의 partial 선언 20개가 모두 기존 어셈블리에 남는다.
 3. [ ] Core에서 UnityEngine 참조를 거부하는지 검사하고 재현 절차를 남긴다.
 
 ## 32-1 인계 기록
