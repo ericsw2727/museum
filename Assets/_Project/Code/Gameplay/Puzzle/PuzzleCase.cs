@@ -18,6 +18,7 @@ public sealed class PuzzleCase
     public string Name=>displayName??Names[Id];
     public int Installed{get;private set;}
     public bool Complete=>Installed==Parts.Length;
+    public int Percent=>(Installed*100+Parts.Length/2)/Parts.Length;
     public bool Near{get;private set;}
     public int Hover{get;private set;}=-1;
     readonly MeshRenderer[] guides=new MeshRenderer[Count];
@@ -28,6 +29,15 @@ public sealed class PuzzleCase
     readonly Material frost, alternate, hover, match;
     readonly TextMesh count;
     RelicPiece lastHeld;
+    Bounds displayBounds;
+    // The upper halves of display models have no blocking physics shapes.
+    // Use local-space bounds for labels only, never for picking or fitting.
+    public bool Inspect(Ray view,ref float distance){
+        var local=new Ray(Pin.InverseTransformPoint(view.origin),Pin.InverseTransformDirection(view.direction));
+        if(!displayBounds.IntersectRay(local,out float hit)||hit>=distance||hit<.02f)return false;
+        distance=hit;
+        return true;
+    }
     public PuzzleCase(int id,Transform pin,Transform shell,GameObject[] marks,TextMesh count,
                       GameObject glass,GameObject seal,GameObject lamp,Light glow,Material[] finishes)
     {
@@ -53,6 +63,9 @@ public sealed class PuzzleCase
                 t.localPosition=center*scale;
                 return t;
             }
+            var bounds=mesh.bounds;
+            bounds.center+=center*scale;
+            if(i==0)displayBounds=bounds;else displayBounds.Encapsulate(bounds);
             var source=Child(name+" · "+(i+1)).gameObject;
             source.AddComponent<MeshFilter>().sharedMesh=mesh;
             var r=source.AddComponent<MeshRenderer>();r.sharedMaterial=material;
@@ -128,9 +141,9 @@ public sealed class PuzzleCase
         guides[i].sharedMaterials=slots;
     }
 
-    public int Trace(Ray ray)
+    public int Trace(Ray ray,float extraReach=0)
     {
-        float best=Big?7.9f:4.6f;
+        float best=(Big?7.9f:4.6f)+extraReach;
         int selected=-1;
         for(int i=0;i<Parts.Length;i++){
             if(regions[i].Raycast(ray,out var hit,best)){
@@ -141,12 +154,13 @@ public sealed class PuzzleCase
         return selected;
     }
 
-    public void UpdateGuide(Vector3 eye,Ray ray,bool facing,RelicPiece held)
+    public void UpdateGuide(Vector3 eye,Ray ray,bool facing,RelicPiece held,float extraReach)
     {
         Vector3 delta=eye-Pin.position;
-        bool near=!Complete && delta.z<-.55f && new Vector2(delta.x,delta.z+.62f).sqrMagnitude<=2.48f*2.48f;
+        float radius=2.48f+extraReach;
+        bool near=!Complete && delta.z<-.55f && new Vector2(delta.x,delta.z+.62f).sqrMagnitude<=radius*radius;
         if(Cut){
-            float radius=Big?5.45f:2.73f;
+            radius=(Big?5.45f:2.73f)+extraReach;
             near=!Complete && (held||facing) && Mathf.Abs(delta.y)<2.4f &&
                 delta.x*delta.x+delta.z*delta.z<=radius*radius;
             if(near)MakeGuides();
@@ -162,7 +176,7 @@ public sealed class PuzzleCase
                 glow.intensity=near?1.08f:Complete?1.76f:.58f;
             }
         }
-        int next=Near&&(facing||Cut&&held)?Trace(ray):-1;
+        int next=Near&&(facing||Cut&&held)?Trace(ray,extraReach):-1;
         // A roof overhang or hollow ring can hide an entire slice from a standing
         // player's eye. Its actual centre remains an aimable point within that display.
         if(Cut && Near && held && held.Case==this && next!=held.Order){

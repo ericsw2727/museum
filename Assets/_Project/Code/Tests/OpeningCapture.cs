@@ -8,14 +8,11 @@ using System.Text;
 public sealed partial class MuseumGame
 {
     const int DemoFrames=960, DemoRate=24, SoundRate=24000;
-    IEnumerator RecordOpening(){
-        string target=Path.Combine(Application.dataPath,"..","..","FirstShiftFrames");
-        Directory.CreateDirectory(target);
-        var end=new WaitForEndOfFrame();
-        yield return end;
-        var mix=new float[DemoFrames*(SoundRate/DemoRate)];
-        int frame=0;
-        void Mix(AudioClip clip,float volume){
+    sealed class ReelAudio{
+        readonly float[] mix;
+        public ReelAudio(int frameCount){mix=new float[frameCount*(SoundRate/DemoRate)];}
+        public int frame;
+        public void Mix(AudioClip clip,float volume){
             int first=frame*(SoundRate/DemoRate);
             var data=new float[clip.samples*clip.channels];
             if(!clip.GetData(data,0))return;
@@ -26,13 +23,33 @@ public sealed partial class MuseumGame
                 mix[first+i]+=data[n*channels]*volume;
             }
         }
-        sound.OnRecord=Mix;
+        public void Save(string path){
+            using(var writer=new BinaryWriter(File.Create(path))){
+                void Tag(string tag)=>writer.Write(Encoding.ASCII.GetBytes(tag));
+                Tag("RIFF");writer.Write(36+2*mix.Length);Tag("WAVE");
+                Tag("fmt ");writer.Write(16);writer.Write((short)1);writer.Write((short)1);
+                writer.Write(SoundRate);writer.Write(SoundRate*2);
+                writer.Write((short)2);writer.Write((short)16);
+                Tag("data");writer.Write(2*mix.Length);
+                foreach(var s in mix)writer.Write((short)(Mathf.Clamp(s,-1,1)*32767));
+            }
+        }
+    }
+
+    IEnumerator RecordOpening(){
+        string target=Path.Combine(Application.dataPath,"..","..","FirstShiftFrames");
+        Directory.CreateDirectory(target);
+        var end=new WaitForEndOfFrame();
+        yield return end;
+        var mix=new ReelAudio(DemoFrames);
+        sound.OnRecord=mix.Mix;
         Time.captureFramerate=DemoRate;
-        for(;frame<DemoFrames;frame++){
+        for(int frame=0;frame<DemoFrames;frame++){
+            mix.frame=frame;
             try{
                 DemoFrame(frame);
-                if(frame==60)mishap.MixInto(Mix);
-                if(frame==478)music.MixInto(Mix);
+                if(frame==60)mishap.MixInto(mix.Mix);
+                if(frame==478)music.MixInto(mix.Mix);
             }catch(System.Exception e){Debug.LogException(e);Application.Quit(1);yield break;}
             yield return end;
             var pixels=ScreenCapture.CaptureScreenshotAsTexture();
@@ -40,15 +57,7 @@ public sealed partial class MuseumGame
             Destroy(pixels);
         }
         Time.captureFramerate=0;sound.OnRecord=null;
-        using(var writer=new BinaryWriter(File.Create(Path.Combine(target,"Opening.wav")))){
-            void Tag(string tag)=>writer.Write(Encoding.ASCII.GetBytes(tag));
-            Tag("RIFF");writer.Write(36+2*mix.Length);Tag("WAVE");
-            Tag("fmt ");writer.Write(16);writer.Write((short)1);writer.Write((short)1);
-            writer.Write(SoundRate);writer.Write(SoundRate*2);
-            writer.Write((short)2);writer.Write((short)16);
-            Tag("data");writer.Write(2*mix.Length);
-            foreach(var s in mix)writer.Write((short)(Mathf.Clamp(s,-1,1)*32767));
-        }
+        mix.Save(Path.Combine(target,"Opening.wav"));
         Debug.Log("MUSEUM_OPENING_RENDERED");Application.Quit(0);
     }
     void DemoFrame(int f){

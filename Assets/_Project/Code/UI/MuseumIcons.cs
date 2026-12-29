@@ -153,7 +153,7 @@ public sealed class MuseumIcons : IDisposable
 
     // A small scanline rasterizer supersamples opaque shapes, then resolves
     // coverage once. No font, vector-graphics package or GPU readback is needed.
-    private sealed class Brush
+    internal sealed class Brush
     {
         private const int Side = 96, Samples = 3, Size = Side * Samples;
         private readonly Color32[] pixels = new Color32[Size*Size];

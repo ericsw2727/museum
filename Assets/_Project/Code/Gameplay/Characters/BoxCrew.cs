@@ -17,6 +17,8 @@ public sealed class BoxCrew
     readonly List<Object> owned = new();
     float hitTime = -10, stride, walk, scrub, grip, action, facing;
     MuseumTool current;
+    float reach;
+    Vector2 stroke;
 
     public BoxCrew(Transform room, Camera eyes, Vector3 helperPosition)
     {
@@ -191,7 +193,7 @@ public sealed class BoxCrew
 
     public void Surprise() => hitTime = Time.time;
 
-    public void Tick(MuseumTool tool, bool working, bool carrying, bool moving, bool celebrating,Vector3 gripOffset=default,float lower=0)
+    public void Tick(MuseumTool tool, bool working, bool carrying, bool moving, bool celebrating,Vector3 gripOffset=default,float lower=0,CleanupSpot oceanSpot=null)
     {
         float t = Time.time;
         float hit = Mathf.Clamp01((t-hitTime)/.83f);
@@ -224,6 +226,20 @@ public sealed class BoxCrew
         if (current!=tool) { current=tool; action=1; }
         action=Mathf.MoveTowards(action,0,dt*5);
         scrub=Mathf.MoveTowards(scrub,working&&!carrying?1:0,dt*7);
+        // Raise the tool to the actual cleaning front. Use camera-space slopes
+        // so the same motion lines up at both near and far interaction distances.
+        reach=Mathf.MoveTowards(reach,oceanSpot?1:0,dt*7);
+        if(oceanSpot){
+            Vector3 point=oceanSpot.transform.position;
+            if(tool==MuseumTool.Cloth){
+                point+=oceanSpot.transform.right*OceanWash.WipeX(oceanSpot.Progress,0);
+            }else{
+                point+=eyes.transform.right*Mathf.Lerp(-.24f,.35f,oceanSpot.Progress);
+            }
+            var v=eyes.transform.InverseTransformPoint(point);
+            stroke=Vector2.ClampMagnitude(new Vector2(v.x,v.y)/Mathf.Max(.3f,v.z),.43f);
+        }
+        lower*=1-reach;
         float swing = scrub*Mathf.Sin(t*12);
         float bounce = scrub*Mathf.Cos(t*12);
         float bob = (1-grip)*(.013f*Mathf.Sin(stride*2)*walk+.005f*wave);
@@ -238,11 +254,19 @@ public sealed class BoxCrew
         if (broom)
         {
             Vector3 up = new(.365f-.612f*scrub+.335f*swing,.72f-.50f*scrub+.126f*bounce,.64f+.29f*scrub);
+            // The end of the bristles is 0.76m above the grip along local Y.
+            var tip=up.normalized*.76f+palm*new Vector3(0,.028f,.052f);
+            float z=fist.z+tip.z;
+            fist=Vector3.Lerp(fist,new Vector3(stroke.x*z+.28f*swing-tip.x,
+                stroke.y*z-.027f+.047f*bounce-tip.y,fist.z),reach);
             brush.localScale=Vector3.one*(.85f+scrub*.15f);
             brush.SetLocalPositionAndRotation(fist+palm*new Vector3(0,.028f,.052f), Quaternion.LookRotation(Vector3.Cross(Vector3.right,up),up));
         }
-        else
+        else{
+            fist=Vector3.Lerp(fist,new Vector3(stroke.x*.88f+.05f+.029f*swing,
+                stroke.y*.88f-.075f+.073f*bounce,fist.z),reach);
             rag.SetLocalPositionAndRotation(fist+new Vector3(-.053f,.072f,.078f),Quaternion.Euler(-14,-18,-16+swing*22));
+        }
 
         for (int i=0; i<2; ++i)
         {

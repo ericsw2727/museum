@@ -57,35 +57,59 @@ public static class NatureHalls
     static void Whale(HallMesh m)
     {
         Waves(m);
-        const int Blue=0x295678, Sky=0x5289ad;
-        // A breaching silhouette, ridged white throat and paired flukes.
-        Vector3 tip=new(-1.82f,3.28f,0), hip=new(.89f,1.10f,.05f);
-        Oval(m,tip,hip,1.67f,1.50f,Blue,16);
-        Oval(m,new(-1.94f,3.15f,0),new(.68f,.98f,0),1.02f,1.24f,0xc6e8e7,16);
-        Stem(m,new(.14f,1.76f,0),new(1.13f,.79f,.13f),.68f,.24f,Blue,12);
-        m.Frustum(new(1.16f,.65f,.12f),.14f,.26f,.36f,Blue);
+        const int Blue=0x226ab1, Sky=0x4299d4, Ice=0xd8f6ff, Foam=0x79dfef;
+        // Elliptical cross-sections from the round snout to the tail stock.
+        // The pale throat shares vertices with the body so no detail is buried
+        // inside another solid when the four puzzle pieces lock together.
+        Vector4[] rings={
+            new(-1.97f,2.76f,.02f,.03f), new(-1.87f,2.75f,.40f,.48f),
+            new(-1.61f,2.72f,.65f,.73f), new(-1.20f,2.62f,.86f,.87f),
+            new(-.72f,2.47f,.97f,.93f), new(-.27f,2.25f,.93f,.91f),
+            new(.13f,1.99f,.79f,.76f), new(.49f,1.69f,.60f,.60f),
+            new(.76f,1.34f,.42f,.43f), new(.94f,1.01f,.29f,.31f),
+            new(1.11f,.75f,.19f,.24f)
+        };
+        Vector3 Skin(int i,float j,float lift=0){
+            var b=rings[i];
+            float a=j*PI/10;
+            return new(b.x,b.y+(b.z+lift)*Sin(a),-(b.w+lift)*Cos(a));
+        }
+        for(int i=0;i<rings.Length-1;i++){
+            for(int j=0;j<20;j++){
+                int tint=j>=11&&j<19?Ice:j==10||j==19?0x154887:j<2||j>=8?Blue:Sky;
+                m.Quad(Skin(i,j),Skin(i,j+1),Skin(i+1,j+1),Skin(i+1,j),tint);
+            }
+            if(i<7)for(int k=12;k<=18;k++)
+                m.Rod(Skin(i,k,.005f),Skin(i+1,k,.005f),.014f,0x76bdca,6);
+        }
         for(int s=-1;s<=1;s+=2){
-            Oval(m,new(-.32f,2.17f,.49f*s),new(.82f,2.48f,1.57f*s),.43f,.33f,Sky);
-            Oval(m,new(1.07f,.63f,.12f),new(1.58f,.90f,.99f*s),.46f,.27f,Blue);
-            Eye(m,new(-1.16f,2.50f,.57f*s),s,.085f);
-            for(int j=0;j<4;j++)
-                m.Rod(new(-1.60f,2.98f-j*.05f,(.36f-j*.07f)*s),
-                      new(-.71f,1.91f-j*.056f,(.58f-j*.06f)*s),.014f,0x77adba,5);
-            for(int j=0;j<3;j++)
-                m.Ball(new(-1.18f+j*.15f,3.03f+j*.04f,.46f*s),new(.12f,.07f,.13f),0x81b4c9,default,7);
+            int lip=s<0?19:11;
+            for(int j=0;j<3;j++)m.Rod(Skin(j,lip,.012f),Skin(j+1,lip,.012f),.032f,Ink,7);
+            m.Rod(Skin(3,lip,.012f),new(-1.12f,2.43f,.884f*s),.033f,Ink);
+            Eye(m,new(-1.20f,2.70f,.87f*s),s,.153f);
+            m.Ball(new(-.935f,2.44f,.921f*s),new(.218f,.105f,.047f),0xff9c72,Z(-11),10);
+            for(int j=0;j<4;j++){
+                var spot=Skin(3+j,s<0?1.8f:8.2f,.015f);
+                m.Ball(spot,new(.142f,.064f,.081f),0x97dcff,Z(-19),8);
+            }
+            // Long pectoral flippers with pale edges and paired flukes.
+            Oval(m,new(-.47f,2.14f,.74f*s),new(1.01f,1.48f,1.42f*s),.49f,.25f,0x184f93,12);
+            Oval(m,new(-.44f,2.16f,.81f*s),new(.91f,1.52f,1.48f*s),.39f,.26f,Sky,12);
+            Oval(m,new(.97f,.67f,0),new(1.78f,1.04f,1.03f*s),.46f,.21f,Blue);
             for(int j=0;j<4;j++){
                 float h=.25f+j*.18f;
-                m.Ball(new(.65f+j*.17f,.52f+h*.36f,s*(.36f+j*.14f)),new(.23f,h,.25f),0xc3f8f3,Z(-20),8);
+                m.Ball(new(.65f+j*.17f,.52f+h*.36f,s*(.36f+j*.14f)),new(.24f,h,.25f),j%2==0?Ice:Foam,Z(-20),8);
             }
         }
-        Stem(m,new(.17f,2.31f,0),new(.72f,2.48f,0),.23f,0,Blue);
+        Stem(m,new(.32f,2.35f,0),new(.89f,2.46f,0),.25f,0,Sky);
         for(int k=-1;k<=1;k++){
-            var p=new Vector3(-.87f,3.02f,0);
-            for(int j=1;j<=5;j++){
-                var next=new Vector3(-.87f+.135f*j*k,3.07f+.36f*j-.031f*j*j,0);
-                Stem(m,p,next,.036f,.032f,0x89cfdf,6); p=next;
+            var p=new Vector3(-.79f,3.36f,0);
+            for(int j=1;j<=6;j++){
+                var next=new Vector3(-.79f+.115f*j*k,3.37f+.31f*j-(k==0?.028f:.038f)*j*j,.03f*j*k);
+                Stem(m,p,next,.04f,.037f,Foam,7);p=next;
             }
-            m.Ball(p,new(.19f,.24f,.21f),0xc9f2ec,default,8);
+            m.Ball(p,new(.21f,.27f,.21f),0x62d7f4,Z(k*32),10);
+            m.Ball(p+new Vector3(-.024f,.054f,-.085f),Vector3.one*.07f,Ice,default,7);
         }
     }
 

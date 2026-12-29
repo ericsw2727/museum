@@ -14,14 +14,25 @@ public sealed partial class MuseumGame
     }
     bool FindOnFloor(RelicPiece p){
         float y=p.Case.RoomId==1?0:MuseumPlan.Center(p.Case.RoomId).y;
+        // A fragment's landing pivot can be outside its visible, pickable face.
+        // Aim at the centre of the actual collider, retaining the normal movement and ray checks.
+        Physics.SyncTransforms();
+        Vector3 target=p.GetComponent<Collider>().bounds.center;
+        int angles=0;
         for(int j=0;j<64;j++){
             var off=Quaternion.Euler(0,j*22.5f,0)*Vector3.back*(j<16?1.32f:j<32?.86f:j<48?1.91f:.46f);
-            var feet=p.Home+off;feet.y=y+.017f;
+            var feet=target+off;feet.y=y+.017f;
             if(MuseumPlan.At(feet)!=p.Case.RoomId)continue;
             if(!Walkable(feet))continue;
-            Look(feet,p.Home);
+            angles++;
+            Look(feet,target);
             if(pointed==p&&focus==p.transform)return true;
         }
+        var box=p.GetComponent<Collider>();
+        var ray=new Ray(eyes.transform.position,eyes.transform.forward);
+        bool direct=box.Raycast(ray,out var own,4);
+        Debug.LogWarning($"Miss {p.Case.RoomId} {p.name} angles {angles} feet {controller.transform.position} eye {ray.origin} home {p.Home} actual {p.transform.position} body {p.Body.position} target {target} bounds {box.bounds} direct {direct} {own.distance} focus {(focus?focus.name:"none")} layer {p.gameObject.layer} enabled {box.enabled} active {p.gameObject.activeInHierarchy} fitted {p.Fitted} range {gear.PickupRange}");
+        foreach(var h in Physics.RaycastAll(ray,4,-1,QueryTriggerInteraction.Collide))Debug.Log("Obstacle "+h.transform.name+" "+h.distance);
         return false;
     }
     bool StudyExhibit(PuzzleCase c,RelicPiece p){
