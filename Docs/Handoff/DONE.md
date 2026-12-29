@@ -1,0 +1,7 @@
+# 완료한 카드
+
+[31장](../Design/31-work-order-and-handoff.md)의 완료 조건을 충족하고 PR을 병합한 뒤, 카드마다 한 줄씩 추가한다. PR 번호는 해당 PR에 연결하고 병합일은 `YYYY-MM-DD`로 적는다.
+
+| 카드 번호 및 제목 | PR | 병합일 |
+|---|---|---|
+| 31-1 PR 양식, CODEOWNERS, LFS, `DONE.md` | [#7](https://github.com/ericsw2727/museum/pull/7) | 2026-12-29 |
