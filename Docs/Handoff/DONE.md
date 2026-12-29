@@ -5,3 +5,4 @@
 | 카드 번호 및 제목 | PR | 병합일 |
 |---|---|---|
 | 31-1 PR 양식, CODEOWNERS, LFS, `DONE.md` | [#7](https://github.com/ericsw2727/museum/pull/7) | 2026-12-29 |
+| 32-1 지금 빌드와 자동 검사 결과 기록 | [#8](https://github.com/ericsw2727/museum/pull/8) | 2026-12-29 |
