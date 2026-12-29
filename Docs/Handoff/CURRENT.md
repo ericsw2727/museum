@@ -5,7 +5,7 @@
 - 담당자:
 - 카드: [24-1 `Core`, `Common`, 단위 시험의 asmdef](../Design/24-code-structure.md#9-작업-카드와-완료-조건)
 - 브랜치: client/24-1
-- 끝난 것: 32-1 [PR #8](https://github.com/ericsw2727/museum/pull/8)에서 [Windows 빌드와 자동 검사 기록](32-1-windows.md)을, 22-2에서 [에셋 출처 목록](../Assets/SOURCES.csv)과 [대조 절차](../Assets/README.md#누락과-중복-확인)를 추가했다.
+- 끝난 것: 32-1 [PR #8](https://github.com/ericsw2727/museum/pull/8)에서 [Windows 빌드와 자동 검사 기록](32-1-windows.md)을, 22-2 [PR #9](https://github.com/ericsw2727/museum/pull/9)에서 [에셋 출처 목록](../Assets/SOURCES.csv)과 [대조 절차](../Assets/README.md#누락과-중복-확인)를 추가했다.
 - 하던 것: 없음. 24-1은 시작 전이다.
 - 다음 할 일: 최신 `main`에서 [24장](../Design/24-code-structure.md)을 읽고 `client/24-1` 브랜치를 만들어 담당자와 작업 순서를 이 파일에 적는다.
 - 막힌 것: 24-1 시작을 막는 항목 없음.

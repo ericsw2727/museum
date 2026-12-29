@@ -6,3 +6,4 @@
 |---|---|---|
 | 31-1 PR 양식, CODEOWNERS, LFS, `DONE.md` | [#7](https://github.com/ericsw2727/museum/pull/7) | 2026-12-29 |
 | 32-1 지금 빌드와 자동 검사 결과 기록 | [#8](https://github.com/ericsw2727/museum/pull/8) | 2026-12-29 |
+| 22-2 지금 에셋의 출처 기록 | [#9](https://github.com/ericsw2727/museum/pull/9) | 2026-12-29 |
