@@ -1,6 +1,6 @@
 # 그림, 소리, 폰트 출처
 
-[유물, 맵, 배경 제작 인수인계](Production_Handoff_KO.md)에서 1층 분담, 진행 확인 방법, 금관 재현 명령과 제출 검사를 확인할 수 있다. 개인별 진행표는 [성원](Progress/A_성원.md), [호현](Progress/B_호현.md), [유민](Progress/C_유민.md)에 있다.
+[유물, 맵, 배경 제작 인수인계](Production_Handoff_KO.md)에서 1층 분담, 진행 확인 방법, 금관 재현 명령과 게임 적용 검사를 확인할 수 있다. 개인별 진행표는 [성원](Progress/A_성원.md), [호현](Progress/B_호현.md), [유민](Progress/C_유민.md)에 있다.
 
 [출처 목록](SOURCES.csv)은 [22장 5절](../Design/22-assets.md#5-출처-기록)에 따라 저장소 루트 기준 경로 하나에 한 줄을 쓴다. `6fd1ebe`에서 그림 58개, 효과음 25개, 폰트 2개를 확인했다.
 
