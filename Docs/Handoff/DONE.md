@@ -8,3 +8,4 @@
 | 32-1 지금 빌드와 자동 검사 결과 기록 | [#8](https://github.com/ericsw2727/museum/pull/8) | 2026-12-29 |
 | 22-2 지금 에셋의 출처 기록 | [#9](https://github.com/ericsw2727/museum/pull/9) | 2026-12-29 |
 | 24-1 Core, Common, 단위 시험의 asmdef | [#10](https://github.com/ericsw2727/museum/pull/10) | 2026-12-30 |
+| 32-2 CI와 빌드 전 검사 | [#11](https://github.com/ericsw2727/museum/pull/11) | 2026-12-30 |
