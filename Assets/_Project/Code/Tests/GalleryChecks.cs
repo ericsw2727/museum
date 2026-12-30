@@ -340,6 +340,11 @@ public sealed partial class MuseumGame
                 if(++done%32==0)yield return null;
             }
             Check(c.Complete,"restored "+c.RoomId+" "+c.Name);
+            if(c.RoomId==2 && c.Id==15){
+                yield return new WaitForSeconds(.4f);
+                Look(c.Pin.position+c.Pin.rotation*new Vector3(.3f,-1f,-1.55f),c.Pin.position+Vector3.up*.6f);
+                noticeUntil=rewardUntil=0;yield return end;Photo("Relic-Censer");
+            }
         }
         yield return new WaitForSeconds(.45f);
         Check(cleaned==7&&joined==853&&completed==261&&!Reopened,"full collection still requires gallery cleaning");

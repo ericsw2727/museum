@@ -26,6 +26,22 @@ public sealed partial class MuseumCampus
         meshes.AddRange(fragments);
         Collection.Add(new PuzzleCase(pin,shell,id,slot,pin.name,guides,fragments,surface,scale,homes,layout));
     }
+    // Finished models that replace a generated display. Their pieces are already separate.
+    static string Artwork(int id,int slot)=>id==2&&slot==5?"MoonTide":null;
+    void AddArtwork(Transform pin,Transform shell,string model,int id,int slot,Vector3[] homes){
+        var template=Resources.Load<GameObject>("Puzzles/"+model);
+        if(!template||template.transform.childCount!=homes.Length)
+            throw new System.InvalidOperationException("Import finished relics using the Museum menu first.");
+        var fragments=new Mesh[homes.Length];
+        for(int i=0;i<fragments.Length;i++)
+            fragments[i]=Object.Instantiate(template.transform.GetChild(i).GetComponent<MeshFilter>().sharedMesh);
+        meshes.AddRange(fragments);
+        var display=new PuzzleCase(pin,shell,id,slot,pin.name,guides,fragments,surface,1,homes,layout);
+        for(int i=0;i<fragments.Length;i++)
+            display.Parts[i].GetComponent<MeshRenderer>().sharedMaterials=
+                template.transform.GetChild(i).GetComponent<MeshRenderer>().sharedMaterials;
+        Collection.Add(display);
+    }
     // Convert the two legacy glazed exhibits from their submesh materials to the same colour format.
     public void Flank(Transform obj,Transform shell,int slot){
         var filter=obj.GetComponentInChildren<MeshFilter>();

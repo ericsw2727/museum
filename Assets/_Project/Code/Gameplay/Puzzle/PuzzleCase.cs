@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 public sealed class PuzzleCase
 {
     public const int Count=5, GuideLayer=29;
-    public static readonly string[] Models={"PlumJar","CraneVase","SillaCrown"};
+    public static readonly string[] Models={"PlumJar","CraneVase","Starfall"};
     public static readonly string[] Names={"청화백자","운학문 청자","신라 금관"};
     public readonly Transform Pin, Shell;
     public readonly int Id;
@@ -90,7 +90,7 @@ public sealed class PuzzleCase
             preview.AddComponent<MeshFilter>().sharedMesh=mesh;
             var r=guides[i]=preview.AddComponent<MeshRenderer>();
             r.shadowCastingMode=ShadowCastingMode.Off;r.receiveShadows=false;
-            r.sharedMaterial=Base(i);r.enabled=false;
+            Paint(i,Base(i));r.enabled=false;
         }
     }
     public void Preview(bool active){
@@ -130,6 +130,8 @@ public sealed class PuzzleCase
                           *Quaternion.Euler(tilt,0,0)*Quaternion.Euler(0,turn,0);
             piece.Initialize(this,i,floor,locations[i],rot);
         }
+        // Anything after the five pieces is a fixed stand.
+        while(model.childCount>0)model.GetChild(0).SetParent(Pin,false);
         Object.Destroy(model.gameObject);
         UpdateProgress();
     }
