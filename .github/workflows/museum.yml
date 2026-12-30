@@ -1,0 +1,60 @@
+name: Museum
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: museum-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check project and assembly boundaries
+        shell: pwsh
+        run: ./.github/workflows/Check.ps1
+
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Verify clean and intentionally broken projects
+        shell: pwsh
+        run: ./.github/workflows/TestChecks.ps1
+
+  # Opt in only after provisioning an isolated licensed runner for trusted main builds.
+  unity:
+    needs: [check, test]
+    if: >-
+      github.event_name != 'pull_request' &&
+      github.ref == 'refs/heads/main' &&
+      vars.MUSEUM_UNITY_CI == 'enabled'
+    runs-on: [self-hosted, Windows, X64, museum-unity]
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          lfs: true
+      - name: Run EditMode tests and build Windows player
+        shell: pwsh
+        run: ./.github/workflows/Unity.ps1
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: Museum-Windows-${{ github.sha }}
+          path: Builds/Windows/
+          if-no-files-found: error
+          retention-days: 7
