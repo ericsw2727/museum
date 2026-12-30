@@ -15,7 +15,7 @@ internal sealed class PerfRecorder : IDisposable
     }
 
     // Reuse one buffer across the three scenes. No sorting or file I/O during sampling.
-    readonly Sample[] samples = new Sample[180 * 1024];
+    readonly Sample[] samples = new Sample[180 * 2048];
     readonly ProfilerRecorder memory = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "Total Used Memory");
     // Unity 6000.6 exposes the individual draw paths in the release player.
     // The profiler's total is calculated, and may have no recorder handle.

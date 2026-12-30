@@ -71,10 +71,10 @@ public sealed partial class MuseumGame
         using var recorder = new PerfRecorder(folder, commit);
         foreach (string scene in new[] { "B01", "B02", "B03" })
         {
-            // Stay east of the central staircase in B01. B03 uses the aligned west doors.
+            // Pass between the central stairs and south planter in B01. B03 uses the aligned west doors.
             bool assembly = scene == "B02", west = scene == "B03";
             int duration = assembly ? 180 : west ? 90 : 60;
-            float x = west ? MuseumPlan.Center(2).x : 4f;
+            float x = west ? MuseumPlan.Center(2).x : 3.2f;
             float north = (west ? MuseumPlan.First : MuseumPlan.Entry) - 1.85f;
             float south = MuseumPlan.End + 2;
             if (assembly) TakeControl(MuseumPlan.Center(OceanId) + new Vector3(10.85f, .017f, 0), -90, 4);
