@@ -1,6 +1,6 @@
 # 그림, 소리, 폰트 출처
 
-[유물 제작 인수인계](Production_Handoff_KO.md)에서 3인 구역 분담, 금관 재현 명령, 재질 설정과 제출 검사를 확인할 수 있다.
+[유물, 맵, 배경 제작 인수인계](Production_Handoff_KO.md)에서 1층 분담, 진행 확인 방법, 금관 재현 명령과 제출 검사를 확인할 수 있다. 개인별 진행표는 [성원](Progress/A_성원.md), [호현](Progress/B_호현.md), [유민](Progress/C_유민.md)에 있다.
 
 [출처 목록](SOURCES.csv)은 [22장 5절](../Design/22-assets.md#5-출처-기록)에 따라 저장소 루트 기준 경로 하나에 한 줄을 쓴다. `6fd1ebe`에서 그림 58개, 효과음 25개, 폰트 2개를 확인했다.
 
@@ -33,11 +33,11 @@
 
 ## 누락과 중복 확인
 
-저장소 루트에서 PowerShell로 실행한다. 새 그림, 소리, 폰트 형식을 도입할 때는 확장자도 추가한다.
+저장소 루트에서 PowerShell로 실행한다. 새 그림, 소리, 폰트 형식을 도입할 때는 확장자도 추가한다. `AssetLab/`의 시안은 폴더마다 `INFO.md`에 출처를 적으므로 제외한다. 게임에 넣을 때 이 목록에 옮긴다.
 
 ```powershell
 $rows = Import-Csv -LiteralPath Docs/Assets/SOURCES.csv -Encoding utf8
-$files = git ls-files | Where-Object { $_ -match '\.(png|jpe?g|bmp|gif|webp|psd|tga|tiff?|exr|dds|svg|wav|aiff?|flac|ogg|mp3|m4a|ttf|otf|ttc|woff2?)$' }
+$files = git ls-files -- ':!AssetLab' | Where-Object { $_ -match '\.(png|jpe?g|bmp|gif|webp|psd|tga|tiff?|exr|dds|svg|wav|aiff?|flac|ogg|mp3|m4a|ttf|otf|ttc|woff2?)$' }
 if ($LASTEXITCODE -ne 0) { throw 'Git 파일 목록을 읽지 못했습니다.' }
 if (Compare-Object -CaseSensitive $files $rows.경로) { throw '파일과 CSV의 경로가 다릅니다.' }
 if ($rows | Group-Object 경로 | Where-Object Count -gt 1) { throw '경로가 중복됩니다.' }
