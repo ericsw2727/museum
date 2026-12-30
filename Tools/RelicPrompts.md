@@ -1,0 +1,7 @@
+# 월해향로
+
+## Assets/_Project/Art/Models/Relics/Glaze.png
+
+OpenAI ImageGen
+
+Create a flat, fully UNWRAPPED 2:1 landscape game texture map, edge-to-edge ceramic surface. This is actual printable decal art for a curved ceramic vessel, NOT a render of the vessel. Strictly straight-on orthographic seamless diffuse albedo, absolutely no margins and no border. The entire image is deep ink petrol blue celadon glaze with tasteful teal mottling, faint micro crazing and speckling. Across the lower third runs a single long exquisite stylized Korean najeon mother-of-pearl wave scroll frieze, traditional flowing curling ocean crests with foam tips formed from nested very thin parallel engraved champagne GOLD lines, a few ivory and jade inlaid shoals of flying fish and pearl dots as spray, a few deep turquoise fills. The ornament is delicate but clear at game size, rhythmically varying heights reaching from 75% down to the midpoint of the canvas. Keep bottom 20% of the image plain teal blue. Top 46% is quiet dark ocean blue-green ceramic with only very sparse miniature fine gold 4-point stars and scattered tiny flecks of gold. Deliberate negative space, rich saturated mineral pigments, clean fine polished illustration like an expensive lacquer box. Tileable horizontally. Restrained, vivid precious Korean decorative arts, no text, no letters, no seals, no large fish, no whales, no layout, no frame, no light glare or shadows. Full bleed, viewed directly from above, landscape aspect 2:1.

@@ -167,16 +167,18 @@ public sealed partial class MuseumCampus
             float yaw=big?side*(at.z>c.z?59:121):at.z>c.z?0:180;
             m.Frame(at,yaw);
             if(big)Plinth(id,slot);else Cabinet(id,slot);
-            Model(artifact,id,slot);
-            if(artifact.Triangles==0 || string.IsNullOrWhiteSpace(Item(id,slot)))
+            string relic=Artwork(id,slot);
+            if(relic==null)Model(artifact,id,slot);
+            if(relic==null && artifact.Triangles==0 || string.IsNullOrWhiteSpace(Item(id,slot)))
                 throw new System.InvalidOperationException("Missing display "+id+" / "+slot);
-            var model=artifact.FinishMesh(Item(id,slot),true);
+            var model=relic==null?artifact.FinishMesh(Item(id,slot),true):null;
             var pin=new GameObject(Item(id,slot)).transform;
             pin.SetParent(chunk,false);
             pin.SetPositionAndRotation(at+Vector3.up*(big?.79f:1.017f),Quaternion.Euler(0,yaw,0));
             var homes=new Vector3[big?4:3];
             for(int j=0;j<homes.Length;j++)homes[j]=positions[cursor++];
-            AddCut(pin,lastShell,model,id,slot,big?1:.29f,homes);
+            if(relic==null)AddCut(pin,lastShell,model,id,slot,big?1:.29f,homes);
+            else AddArtwork(pin,lastShell,relic,id,slot,homes);
             displays++;
         }
         m.Frame(c+new Vector3(side*10.31f,0,0),side*90);
