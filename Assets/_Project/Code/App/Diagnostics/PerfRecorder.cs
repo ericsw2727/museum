@@ -76,7 +76,7 @@ internal sealed class PerfRecorder : IDisposable
             s.draws += value;
             drawTotals[i] += value;
         }
-        if (!(s.ms > 0) || s.memory <= 0 || s.draws <= 0 || s.triangles <= 0)
+        if (!(s.ms > 0) || s.memory <= 0 || s.triangles < 0)
             throw new InvalidOperationException($"Invalid frame {count}: {s.ms}ms {s.memory}B {s.draws} draws {s.triangles} triangles");
         samples[count++] = s;
     }
@@ -87,6 +87,7 @@ internal sealed class PerfRecorder : IDisposable
     {
         if (count == 0) throw new InvalidOperationException("No frames");
         var times = new double[count];
+        int rendered = 0;
         long peakBytes = 0, maxDraws = 0, maxTriangles = 0, sumDraws = 0, sumTriangles = 0;
         using (var raw = new StreamWriter(Path.Combine(folder, scene + ".csv")))
         {
@@ -96,14 +97,21 @@ internal sealed class PerfRecorder : IDisposable
                 var s = samples[i];
                 times[i] = s.ms;
                 peakBytes = Math.Max(peakBytes, s.memory);
-                maxDraws = Math.Max(maxDraws, s.draws);
-                maxTriangles = Math.Max(maxTriangles, s.triangles);
-                sumDraws += s.draws;
-                sumTriangles += s.triangles;
+                // A player-loop tick can have no render samples. Keep it in raw data,
+                // memory and timing, and publish the denominator for graphics separately.
+                if (s.draws > 0 && s.triangles > 0)
+                {
+                    rendered++;
+                    maxDraws = Math.Max(maxDraws, s.draws);
+                    maxTriangles = Math.Max(maxTriangles, s.triangles);
+                    sumDraws += s.draws;
+                    sumTriangles += s.triangles;
+                }
                 raw.WriteLine(FormattableString.Invariant($"{s.ms:F6},{s.memory},{s.draws},{s.triangles}"));
             }
         }
 
+        if (rendered == 0) throw new InvalidOperationException("No render samples in " + scene);
         Array.Sort(times);
         double P(int pct) => times[(count * pct + 99) / 100 - 1];
         string F(double value) => value.ToString("F3", CultureInfo.InvariantCulture);
@@ -111,16 +119,16 @@ internal sealed class PerfRecorder : IDisposable
         bool first = !File.Exists(path);
         using var output = new StreamWriter(path, true);
         if (first)
-            output.WriteLine("commit,unity,os,cpu,ram_mb,gpu,vram_mb,api,width,height,quality,vsync,seed,warmup_s,scene,elapsed_s,frames,background_frames,p50_ms,p95_ms,p99_ms,peak_used_mib,mean_draw_calls,max_draw_calls,mean_triangles,max_triangles,completed");
+            output.WriteLine("commit,unity,os,cpu,ram_mb,gpu,vram_mb,api,width,height,quality,vsync,seed,warmup_s,scene,elapsed_s,frames,background_frames,render_frames,p50_ms,p95_ms,p99_ms,peak_used_mib,mean_draw_calls,max_draw_calls,mean_triangles,max_triangles,completed");
         output.WriteLine(string.Join(",", commit, Application.unityVersion, Csv(SystemInfo.operatingSystem),
             Csv(SystemInfo.processorType), SystemInfo.systemMemorySize, Csv(SystemInfo.graphicsDeviceName),
             SystemInfo.graphicsMemorySize, SystemInfo.graphicsDeviceType, width, height, Csv(quality),
-            QualitySettings.vSyncCount, 20261218, PerfWarmup, scene, F(seconds), count, background,
-            F(P(50)), F(P(95)), F(P(99)), F(peakBytes / 1048576.0), F((double)sumDraws / count),
-            maxDraws, F((double)sumTriangles / count), maxTriangles, completed));
+            QualitySettings.vSyncCount, 20261218, PerfWarmup, scene, F(seconds), count, background, rendered,
+            F(P(50)), F(P(95)), F(P(99)), F(peakBytes / 1048576.0), F((double)sumDraws / rendered),
+            maxDraws, F((double)sumTriangles / rendered), maxTriangles, completed));
         for (int i = 0; i < draws.Length; i++)
             Debug.Log($"MUSEUM_DRAW_TOTAL {scene} {DrawNames[i]}={drawTotals[i]}");
-        Debug.Log($"MUSEUM_PERF_SCENE {scene} frames={count} background={background} p95={F(P(95))}ms");
+        Debug.Log($"MUSEUM_PERF_SCENE {scene} frames={count} rendered={rendered} background={background} p95={F(P(95))}ms");
     }
 
     public const int PerfWarmup = 5;

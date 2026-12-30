@@ -85,12 +85,14 @@ for ($i = 0; $i -lt $rows.Count; $i++) {
     $frames = [IO.File]::ReadLines((Join-Path $dir "Performance/$scene.csv")) | Measure-Object
     if ($r.scene -ne $scene -or $r.commit -cne $commit -or [int]$r.completed -ne @(1,26,8)[$i] -or
         [double]$r.elapsed_s -lt @(60,180,90)[$i] -or [int]$r.frames -ne ($frames.Count - 1) -or
+        [int]$r.render_frames -le 0 -or [int]$r.render_frames -gt [int]$r.frames -or
         [double]$r.p50_ms -le 0 -or [double]$r.p95_ms -lt [double]$r.p50_ms -or
         [double]$r.p99_ms -lt [double]$r.p95_ms -or [double]$r.peak_used_mib -le 0 -or
         [int]$r.max_draw_calls -le 0 -or [int]$r.max_triangles -le 0 -or
         $r.quality -ne 'Medium' -or $r.api -ne 'Direct3D11' -or $r.vsync -ne '0') {
         throw "Invalid measurement for $scene"
     }
+    if ($r.render_frames -ne $r.frames) { Write-Warning "$scene rendered $($r.render_frames) of $($r.frames) frames" }
     if ([int]$r.background_frames -gt 0 -or $r.width -ne '1920' -or $r.height -ne '1080') {
         Write-Warning "Check focus and actual resolution for $scene before comparing results."
     }
