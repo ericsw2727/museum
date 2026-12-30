@@ -41,6 +41,7 @@ public sealed partial class MuseumCampus
         StairsAndBridges();
         Debug.Log($"MUSEUM_MAP {displays} exhibits, {meshes.Count} batches, {TriangleCount} triangles, {AdditionalRooms} additional rooms");
     }
+    internal bool IsShell(Transform t) => t.parent == root;
     public void Dispose(){
         foreach(var mesh in meshes)Object.Destroy(mesh);
         Object.Destroy(surface);

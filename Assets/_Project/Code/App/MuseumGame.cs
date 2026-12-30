@@ -128,6 +128,7 @@ public sealed partial class MuseumGame : MonoBehaviour
     void LateUpdate()
     {
         if(crew==null)return;
+        if(!Training)room.UpdateVisibility(eyes.transform.position, carried);
         // Move the carried fragment and both mittens aside when studying a socket.
         guideBlend=Mathf.MoveTowards(guideBlend,Full && station!=null && station.Near?1:0,Time.deltaTime*5.5f);
         var offset=new Vector3(.386f,-.047f,.022f)*guideBlend;

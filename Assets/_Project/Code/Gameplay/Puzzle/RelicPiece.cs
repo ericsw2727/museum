@@ -16,6 +16,7 @@ public sealed class RelicPiece : MonoBehaviour
     Collider shape;
     Mesh collisionMesh;
     public GameObject Contact;
+    internal System.Action<bool> SetGalleryShadow;
     public float HoldScale { get; private set; }
     public float Radius { get; private set; }
     public float FloorScale {get;private set;}=1;
@@ -117,6 +118,7 @@ public sealed class RelicPiece : MonoBehaviour
     public void Attach(Transform anchor,Vector3 localPosition)
     {
         if(Contact)Contact.SetActive(false);
+        SetGalleryShadow?.Invoke(false);
         airborne=false;
         if(!Body.isKinematic){Body.linearVelocity=Vector3.zero;Body.angularVelocity=Vector3.zero;}
         Body.interpolation=RigidbodyInterpolation.None;
@@ -161,6 +163,7 @@ public sealed class RelicPiece : MonoBehaviour
         Body.position=Home;
         Body.rotation=RestingRotation;
         if(Contact)Contact.SetActive(true);
+        SetGalleryShadow?.Invoke(true);
         shape.enabled=true;
         Body.detectCollisions=true;
     }

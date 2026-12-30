@@ -19,6 +19,11 @@ public sealed class MuseumRoom
     readonly Dictionary<Material,List<MeshFilter>> staticParts = new();
     Material fontMat;
     readonly MuseumCampus campus;
+    RoomVisibility visibility;
+    public void UpdateVisibility(Vector3 eye, RelicPiece carried){
+        visibility ??= new RoomVisibility(root, campus);
+        visibility.Update(eye, carried);
+    }
     public readonly List<PuzzleCase> Exhibits=new();
     public readonly List<RelicPiece> Shards=new();
     readonly Transform[] flankModel=new Transform[2],flankShell=new Transform[2];
@@ -109,17 +114,24 @@ public sealed class MuseumRoom
         for(int i=0;i<2;i++)campus.Flank(flankModel[i],flankShell[i],i);
         Exhibits.AddRange(Cases);
         Exhibits.AddRange(campus.Collection);
+        var shadows = new List<RelicPiece>[MuseumPlan.AdditionalRooms + 2];
         foreach(var display in Exhibits){
             Shards.AddRange(display.Parts);
             if(!display.Cut)continue;
+            if(display.RoomId>1){
+                var group = shadows[display.RoomId] ??= new List<RelicPiece>();
+                group.AddRange(display.Parts);
+                continue;
+            }
             foreach(var p in display.Parts){
-                float y=display.RoomId>1?MuseumPlan.Center(display.RoomId).y:0;
                 float w=Mathf.Clamp(p.Radius*2.72f,.48f,1.83f);
-                var decal=Plane("바닥 그림자",new(p.Home.x,y+.032f,p.Home.z),w,w*.88f,shadow,0);
+                var decal=Plane("바닥 그림자",new(p.Home.x,.032f,p.Home.z),w,w*.88f,shadow,0);
                 decal.Rotate(90,0,0);
                 p.Contact=decal.gameObject;
             }
         }
+        for(int id=2; id<shadows.Length; id++)
+            new GalleryShadows(root, id, shadows[id], shadow, Own(new Mesh {name="Gallery floor shadows"}));
         Debug.Log($"MUSEUM_QUAKE {Exhibits.Count} exhibits, {Shards.Count} fragments");
     }
 
