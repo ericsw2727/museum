@@ -17,7 +17,17 @@ internal sealed class PerfRecorder : IDisposable
     // Reuse one buffer across the three scenes. No sorting or file I/O during sampling.
     readonly Sample[] samples = new Sample[180 * 1024];
     readonly ProfilerRecorder memory = ProfilerRecorder.StartNew(ProfilerCategory.Memory, "Total Used Memory");
-    readonly ProfilerRecorder draws = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Draw Calls Count");
+    // Unity 6000.6 exposes the individual draw paths in the release player.
+    // The profiler's total is calculated, and may have no recorder handle.
+    static readonly string[] DrawNames = {
+        "Standard Draw Calls Count", "Standard Indirect Draw Calls Count",
+        "Standard Instanced Draw Calls Count", "SRP Batcher Draw Calls Count",
+        "BRG Draw Calls Count", "BRG Indirect Draw Calls Count",
+        "Null Geometry Draw Calls Count", "Null Geometry Indirect Draw Calls Count"
+    };
+    readonly ProfilerRecorder[] draws = Array.ConvertAll(DrawNames,
+        name => ProfilerRecorder.StartNew(ProfilerCategory.Render, name));
+    readonly long[] drawTotals = new long[DrawNames.Length];
     readonly ProfilerRecorder triangles = ProfilerRecorder.StartNew(ProfilerCategory.Render, "Triangles Count");
     readonly int width = Screen.width, height = Screen.height;
     readonly string quality = QualitySettings.names[QualitySettings.GetQualityLevel()];
@@ -33,15 +43,20 @@ internal sealed class PerfRecorder : IDisposable
     public void Dispose()
     {
         memory.Dispose();
-        draws.Dispose();
+        for (int i = 0; i < draws.Length; i++) draws[i].Dispose();
         triangles.Dispose();
     }
 
     public void Begin()
     {
         count = background = 0;
-        if (!memory.Valid || !draws.Valid || !triangles.Valid)
-            throw new InvalidOperationException("Required player counters unavailable");
+        if (!memory.Valid) throw new InvalidOperationException("Missing Total Used Memory");
+        if (!triangles.Valid) throw new InvalidOperationException("Missing Triangles Count");
+        for (int i = 0; i < draws.Length; i++)
+        {
+            if (!draws[i].Valid) throw new InvalidOperationException("Missing " + DrawNames[i]);
+            drawTotals[i] = 0;
+        }
     }
 
     public void Capture(double elapsed)
@@ -52,8 +67,15 @@ internal sealed class PerfRecorder : IDisposable
         if (!Application.isFocused) background++;
         var s = new Sample {
             ms = elapsed * 1000, memory = memory.LastValue,
-            draws = draws.LastValue, triangles = triangles.LastValue
+            triangles = triangles.LastValue
         };
+        for (int i = 0; i < draws.Length; i++)
+        {
+            long value = draws[i].LastValue;
+            if (value < 0) throw new InvalidOperationException("Invalid " + DrawNames[i]);
+            s.draws += value;
+            drawTotals[i] += value;
+        }
         if (!(s.ms > 0) || s.memory <= 0 || s.draws <= 0 || s.triangles <= 0)
             throw new InvalidOperationException($"Invalid frame {count}: {s.ms}ms {s.memory}B {s.draws} draws {s.triangles} triangles");
         samples[count++] = s;
@@ -96,6 +118,8 @@ internal sealed class PerfRecorder : IDisposable
             QualitySettings.vSyncCount, 20261218, PerfWarmup, scene, F(seconds), count, background,
             F(P(50)), F(P(95)), F(P(99)), F(peakBytes / 1048576.0), F((double)sumDraws / count),
             maxDraws, F((double)sumTriangles / count), maxTriangles, completed));
+        for (int i = 0; i < draws.Length; i++)
+            Debug.Log($"MUSEUM_DRAW_TOTAL {scene} {DrawNames[i]}={drawTotals[i]}");
         Debug.Log($"MUSEUM_PERF_SCENE {scene} frames={count} background={background} p95={F(P(95))}ms");
     }
 
