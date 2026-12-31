@@ -102,7 +102,7 @@
 | 03-M3 | 맵, 배경 | 방 전용 장식: 낮은 돌담, 이끼 낀 바위 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/03-pagoda/03-M3-courtyard/Preview.png) |
 | 03-R0 | 유물, 대형 | 오층석탑 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/03-pagoda/03-R0-fivetier/Preview.png) |
 | 03-R1 | 유물, 대형 | 범종각 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/03-pagoda/03-R1-belfry/Preview.png) |
-| 03-R2 | 유물, 소형 | 석등 | 대기 | |
+| 03-R2 | 유물, 소형 | 석등 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/03-pagoda/03-R2-stonelamp/Preview.png) |
 | 03-R3 | 유물, 소형 | 청동종 | 대기 | |
 | 03-R4 | 유물, 소형 | 삼층석탑 | 대기 | |
 | 03-R5 | 유물, 소형 | 연화좌 | 대기 | |
