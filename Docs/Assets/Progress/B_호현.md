@@ -107,7 +107,7 @@
 | 03-R4 | 유물, 소형 | 삼층석탑 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/03-pagoda/03-R4-threetier/Preview.png) |
 | 03-R5 | 유물, 소형 | 연화좌 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/03-pagoda/03-R5-lotusseat/Preview.png) |
 | 03-R6 | 유물, 소형 | 사리함 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/03-pagoda/03-R6-reliquary/Preview.png) |
-| 03-R7 | 유물, 소형 | 당간 | 대기 | |
+| 03-R7 | 유물, 소형 | 당간 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/03-pagoda/03-R7-bannerpole/Preview.png) |
 
 ## 04 정자와 다리
 
