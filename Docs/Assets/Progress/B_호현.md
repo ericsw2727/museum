@@ -138,7 +138,7 @@
 | 05-M3 | 맵, 배경 | 방 전용 장식: 싸리 울타리, 장작더미 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/05-hanok/05-M3-farm/Preview.png) |
 | 05-R0 | 유물, 대형 | 기와집 | 검토 | [기와집 렌더](../../../AssetLab/1F/05-hanok/05-R0-hanok/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/05-hanok/05-R0-hanok/INFO.md) |
 | 05-R1 | 유물, 대형 | 초가집 | 검토 | [초가집 렌더](../../../AssetLab/1F/05-hanok/05-R1-thatched/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/05-hanok/05-R1-thatched/INFO.md) |
-| 05-R2 | 유물, 소형 | 장독 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/05-hanok/05-R2-onggi/Preview.png) |
+| 05-R2 | 유물, 소형 | 장독 | 검토 | [장독 렌더](../../../AssetLab/1F/05-hanok/05-R2-onggi/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/05-hanok/05-R2-onggi/INFO.md) |
 | 05-R3 | 유물, 소형 | 반닫이 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/05-hanok/05-R3-bandaji/Preview.png) |
 | 05-R4 | 유물, 소형 | 맷돌 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/05-hanok/05-R4-millstone/Preview.png) |
 | 05-R5 | 유물, 소형 | 절구 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/05-hanok/05-R5-mortar/Preview.png) |
