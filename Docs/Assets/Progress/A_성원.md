@@ -68,7 +68,7 @@
 | 12-R4 | 유물, 소형 | 빛해파리 | 검토 | [시안](../../../AssetLab/1F/12-deepsea/12-R4-glow-jelly/Preview.png) |
 | 12-R5 | 유물, 소형 | 열수 분출공 | 검토 | [시안](../../../AssetLab/1F/12-deepsea/12-R5-vent/Preview.png) |
 | 12-R6 | 유물, 소형 | 잠수구 | 검토 | [시안](../../../AssetLab/1F/12-deepsea/12-R6-bathysphere/Preview.png) |
-| 12-R7 | 유물, 소형 | 관벌레 | 제작 중 | |
+| 12-R7 | 유물, 소형 | 관벌레 | 검토 | [시안](../../../AssetLab/1F/12-deepsea/12-R7-tube-worms/Preview.png) |
 
 ## 13 산호와 조개
 
