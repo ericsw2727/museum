@@ -124,7 +124,7 @@
 | 04-R3 | 유물, 소형 | 합죽선 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R3-bamboofan/Preview.png) |
 | 04-R4 | 유물, 소형 | 거북상 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R4-stoneturtle/Preview.png) |
 | 04-R5 | 유물, 소형 | 청자화병 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R5-celadonvase/Preview.png) |
-| 04-R6 | 유물, 소형 | 돌다리 | 대기 | |
+| 04-R6 | 유물, 소형 | 돌다리 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R6-stonebridge/Preview.png) |
 | 04-R7 | 유물, 소형 | 죽간 | 대기 | |
 
 ## 05 한옥과 민가
