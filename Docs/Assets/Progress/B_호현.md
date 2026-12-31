@@ -97,8 +97,8 @@
 
 | 번호 | 구분 | 만들 것 | 상태 | 메모 |
 |---|---|---|---|---|
-| 03-M1 | 맵, 배경 | 벽 배경 그림: 산속 절터와 새벽 안개 풍경 | 검토 | [벽 배경 원화](../../../AssetLab/1F/03-pagoda/03-M1-backdrop/Backdrop.png) |
-| 03-M2 | 맵, 배경 | 바닥과 천장 포인트: 돌판 바닥 문양, 연등 모양 천장 조명 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/03-pagoda/03-M2-floor-lotus/Preview.png) |
+| 03-M1 | 맵, 배경 | 벽 배경 그림: 산속 절터와 새벽 안개 풍경 | 검토 | [산속 절터 벽 그림](../../../AssetLab/1F/03-pagoda/03-M1-backdrop/Backdrop.png) · [제작 기록](../../../AssetLab/1F/03-pagoda/03-M1-backdrop/INFO.md) |
+| 03-M2 | 맵, 배경 | 바닥과 천장 포인트: 돌판 바닥 문양, 연등 모양 천장 조명 | 검토 | [연꽃 돌판과 연등 렌더](../../../AssetLab/1F/03-pagoda/03-M2-floor-lotus/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/03-pagoda/03-M2-floor-lotus/INFO.md) |
 | 03-M3 | 맵, 배경 | 방 전용 장식: 낮은 돌담, 이끼 낀 바위 | 검토 | [돌담과 이끼 바위 렌더](../../../AssetLab/1F/03-pagoda/03-M3-courtyard/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/03-pagoda/03-M3-courtyard/INFO.md) |
 | 03-R0 | 유물, 대형 | 오층석탑 | 검토 | [오층석탑 렌더](../../../AssetLab/1F/03-pagoda/03-R0-fivetier/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/03-pagoda/03-R0-fivetier/INFO.md) |
 | 03-R1 | 유물, 대형 | 범종각 | 검토 | [범종각 렌더](../../../AssetLab/1F/03-pagoda/03-R1-belfry/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/03-pagoda/03-R1-belfry/INFO.md) |
