@@ -54,7 +54,7 @@
 | 15-M3 | 맵, 배경 | 방 전용 장식: 풀 화단, 낮은 정원 울타리 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/15-flower/15-M3-garden/Preview.png) |
 | 15-R0 | 유물, 대형 | 야생화 | 검토 | [야생화 렌더](../../../AssetLab/1F/15-flower/15-R0-wildflowers/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R0-wildflowers/INFO.md) |
 | 15-R1 | 유물, 대형 | 호랑나비 | 검토 | [호랑나비 렌더](../../../AssetLab/1F/15-flower/15-R1-swallowtail/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R1-swallowtail/INFO.md) |
-| 15-R2 | 유물, 소형 | 튤립 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/15-flower/15-R2-tulip/Preview.png) |
+| 15-R2 | 유물, 소형 | 튤립 | 검토 | [튤립 렌더](../../../AssetLab/1F/15-flower/15-R2-tulip/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R2-tulip/INFO.md) |
 | 15-R3 | 유물, 소형 | 데이지 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/15-flower/15-R3-daisy/Preview.png) |
 | 15-R4 | 유물, 소형 | 해바라기 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/15-flower/15-R4-sunflower/Preview.png) |
 | 15-R5 | 유물, 소형 | 꿀벌 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/15-flower/15-R5-honeybee/Preview.png) |
