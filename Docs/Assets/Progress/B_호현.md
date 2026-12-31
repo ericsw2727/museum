@@ -59,7 +59,7 @@
 | 15-R4 | 유물, 소형 | 해바라기 | 검토 | [해바라기 렌더](../../../AssetLab/1F/15-flower/15-R4-sunflower/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R4-sunflower/INFO.md) |
 | 15-R5 | 유물, 소형 | 꿀벌 | 검토 | [꿀벌 렌더](../../../AssetLab/1F/15-flower/15-R5-honeybee/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R5-honeybee/INFO.md) |
 | 15-R6 | 유물, 소형 | 잠자리 | 검토 | [잠자리 렌더](../../../AssetLab/1F/15-flower/15-R6-dragonfly/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R6-dragonfly/INFO.md) |
-| 15-R7 | 유물, 소형 | 무당벌레 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/15-flower/15-R7-ladybird/Preview.png) |
+| 15-R7 | 유물, 소형 | 무당벌레 | 검토 | [무당벌레 렌더](../../../AssetLab/1F/15-flower/15-R7-ladybird/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R7-ladybird/INFO.md) |
 
 ## KIT-HER 전통 건축 관 공용 세트
 
