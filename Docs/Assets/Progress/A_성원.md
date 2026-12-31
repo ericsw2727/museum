@@ -66,8 +66,8 @@
 | 12-R2 | 유물, 소형 | 초롱아귀 | 검토 | [시안](../../../AssetLab/1F/12-deepsea/12-R2-angler/Preview.png) |
 | 12-R3 | 유물, 소형 | 꼴뚜기 | 검토 | [시안](../../../AssetLab/1F/12-deepsea/12-R3-bobtail/Preview.png) |
 | 12-R4 | 유물, 소형 | 빛해파리 | 검토 | [시안](../../../AssetLab/1F/12-deepsea/12-R4-glow-jelly/Preview.png) |
-| 12-R5 | 유물, 소형 | 열수 분출공 | 제작 중 | |
-| 12-R6 | 유물, 소형 | 잠수구 | 대기 | |
+| 12-R5 | 유물, 소형 | 열수 분출공 | 검토 | [시안](../../../AssetLab/1F/12-deepsea/12-R5-vent/Preview.png) |
+| 12-R6 | 유물, 소형 | 잠수구 | 제작 중 | |
 | 12-R7 | 유물, 소형 | 관벌레 | 대기 | |
 
 ## 13 산호와 조개
