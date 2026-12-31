@@ -143,4 +143,4 @@
 | 05-R4 | 유물, 소형 | 맷돌 | 검토 | [맷돌 렌더](../../../AssetLab/1F/05-hanok/05-R4-millstone/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/05-hanok/05-R4-millstone/INFO.md) |
 | 05-R5 | 유물, 소형 | 절구 | 검토 | [절구 렌더](../../../AssetLab/1F/05-hanok/05-R5-mortar/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/05-hanok/05-R5-mortar/INFO.md) |
 | 05-R6 | 유물, 소형 | 호롱 | 검토 | [호롱 렌더](../../../AssetLab/1F/05-hanok/05-R6-oillamp/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/05-hanok/05-R6-oillamp/INFO.md) |
-| 05-R7 | 유물, 소형 | 물지게 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/05-hanok/05-R7-watercarrier/Preview.png) |
+| 05-R7 | 유물, 소형 | 물지게 | 검토 | [물지게 렌더](../../../AssetLab/1F/05-hanok/05-R7-watercarrier/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/05-hanok/05-R7-watercarrier/INFO.md) |
