@@ -133,9 +133,9 @@
 
 | 번호 | 구분 | 만들 것 | 상태 | 메모 |
 |---|---|---|---|---|
-| 05-M1 | 맵, 배경 | 벽 배경 그림: 기와 골목과 초가 마을 저녁 풍경 | 검토 | [벽 배경 원화](../../../AssetLab/1F/05-hanok/05-M1-backdrop/Backdrop.png) |
-| 05-M2 | 맵, 배경 | 바닥과 천장 포인트: 마당 흙바닥 문양, 서까래 천장 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/05-hanok/05-M2-floor-rafters/Preview.png) |
-| 05-M3 | 맵, 배경 | 방 전용 장식: 싸리 울타리, 장작더미 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/05-hanok/05-M3-farm/Preview.png) |
+| 05-M1 | 맵, 배경 | 벽 배경 그림: 기와 골목과 초가 마을 저녁 풍경 | 검토 | [기와 골목과 초가 마을 벽 그림](../../../AssetLab/1F/05-hanok/05-M1-backdrop/Backdrop.png) · [제작 기록](../../../AssetLab/1F/05-hanok/05-M1-backdrop/INFO.md) |
+| 05-M2 | 맵, 배경 | 바닥과 천장 포인트: 마당 흙바닥 문양, 서까래 천장 | 검토 | [흙마당과 서까래 천장 렌더](../../../AssetLab/1F/05-hanok/05-M2-floor-rafters/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/05-hanok/05-M2-floor-rafters/INFO.md) |
+| 05-M3 | 맵, 배경 | 방 전용 장식: 싸리 울타리, 장작더미 | 검토 | [싸리 울타리와 장작더미 렌더](../../../AssetLab/1F/05-hanok/05-M3-farm/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/05-hanok/05-M3-farm/INFO.md) |
 | 05-R0 | 유물, 대형 | 기와집 | 검토 | [기와집 렌더](../../../AssetLab/1F/05-hanok/05-R0-hanok/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/05-hanok/05-R0-hanok/INFO.md) |
 | 05-R1 | 유물, 대형 | 초가집 | 검토 | [초가집 렌더](../../../AssetLab/1F/05-hanok/05-R1-thatched/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/05-hanok/05-R1-thatched/INFO.md) |
 | 05-R2 | 유물, 소형 | 장독 | 검토 | [장독 렌더](../../../AssetLab/1F/05-hanok/05-R2-onggi/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/05-hanok/05-R2-onggi/INFO.md) |
