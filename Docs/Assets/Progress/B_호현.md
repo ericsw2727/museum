@@ -21,7 +21,7 @@
 |---|---|---|---|---|
 | KIT-NAT-1 | 맵, 배경 | 자연사 벽 패널. 문 있는 벽과 막힌 벽 두 종류 | 검토 | [모델 3종 및 렌더](../../../AssetLab/1F/kit-nat/KIT-NAT-1-walls/Preview.png) |
 | KIT-NAT-2 | 맵, 배경 | 자연사 기본 바닥 타일과 테두리 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/kit-nat/KIT-NAT-2-floor/Preview.png) |
-| KIT-NAT-3 | 맵, 배경 | 자연사 기본 천장, 보, 간접등 | 대기 | |
+| KIT-NAT-3 | 맵, 배경 | 자연사 기본 천장, 보, 간접등 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/kit-nat/KIT-NAT-3-ceiling/Preview.png) |
 | KIT-NAT-4 | 맵, 배경 | 자연사 방 안쪽 문틀과 모서리 기둥 | 대기 | |
 | KIT-NAT-5 | 맵, 배경 | 자연사 반복용 벽 장식 3종 | 대기 | |
 
