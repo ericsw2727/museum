@@ -69,7 +69,7 @@
 |---|---|---|---|---|
 | KIT-HER-1 | 맵, 배경 | 전통 건축 벽 패널. 문 있는 벽과 막힌 벽 두 종류 | 검토 | [모델 3종 및 렌더](../../../AssetLab/1F/kit-her/KIT-HER-1-walls/Preview.png) |
 | KIT-HER-2 | 맵, 배경 | 전통 건축 기본 바닥 타일과 테두리 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/kit-her/KIT-HER-2-floor/Preview.png) |
-| KIT-HER-3 | 맵, 배경 | 전통 건축 기본 천장, 보, 간접등 | 대기 | |
+| KIT-HER-3 | 맵, 배경 | 전통 건축 기본 천장, 보, 간접등 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/kit-her/KIT-HER-3-ceiling/Preview.png) |
 | KIT-HER-4 | 맵, 배경 | 전통 건축 방 안쪽 문틀과 모서리 기둥 | 대기 | |
 | KIT-HER-5 | 맵, 배경 | 전통 건축 반복용 벽 장식 3종 | 대기 | |
 
