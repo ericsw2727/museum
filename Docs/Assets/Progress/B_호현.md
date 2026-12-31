@@ -40,7 +40,7 @@
 | 14-R3 | 유물, 소형 | 도토리 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/14-forest/14-R3-acorn/Preview.png) |
 | 14-R4 | 유물, 소형 | 고사리 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/14-forest/14-R4-fern/Preview.png) |
 | 14-R5 | 유물, 소형 | 꾀꼬리버섯 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/14-forest/14-R5-chanterelle/Preview.png) |
-| 14-R6 | 유물, 소형 | 가문비나무 | 대기 | |
+| 14-R6 | 유물, 소형 | 가문비나무 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/14-forest/14-R6-spruce/Preview.png) |
 | 14-R7 | 유물, 소형 | 부엉이 | 대기 | |
 
 ## 15 꽃과 나비
