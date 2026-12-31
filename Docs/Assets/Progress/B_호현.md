@@ -71,7 +71,7 @@
 | KIT-HER-2 | 맵, 배경 | 전통 건축 기본 바닥 타일과 테두리 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/kit-her/KIT-HER-2-floor/Preview.png) |
 | KIT-HER-3 | 맵, 배경 | 전통 건축 기본 천장, 보, 간접등 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/kit-her/KIT-HER-3-ceiling/Preview.png) |
 | KIT-HER-4 | 맵, 배경 | 전통 건축 방 안쪽 문틀과 모서리 기둥 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/kit-her/KIT-HER-4-frame/Preview.png) |
-| KIT-HER-5 | 맵, 배경 | 전통 건축 반복용 벽 장식 3종 | 대기 | |
+| KIT-HER-5 | 맵, 배경 | 전통 건축 반복용 벽 장식 3종 | 검토 | [모델 3종 및 렌더](../../../AssetLab/1F/kit-her/KIT-HER-5-motifs/Preview.png) |
 
 ## 02 궁궐과 전각
 
