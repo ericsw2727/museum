@@ -10,11 +10,11 @@
 
 | 번호 | 구분 | 만들 것 | 상태 | 메모 |
 |---|---|---|---|---|
-| KIT-SEA-1 | 맵, 배경 | 바다와 항해 벽 패널. 문 있는 벽과 막힌 벽 두 종류 | 대기 | |
-| KIT-SEA-2 | 맵, 배경 | 바다와 항해 기본 바닥 타일과 테두리 | 대기 | |
-| KIT-SEA-3 | 맵, 배경 | 바다와 항해 기본 천장, 보, 간접등 | 대기 | |
-| KIT-SEA-4 | 맵, 배경 | 바다와 항해 방 안쪽 문틀과 모서리 기둥 | 대기 | |
-| KIT-SEA-5 | 맵, 배경 | 바다와 항해 반복용 벽 장식 3종 | 대기 | |
+| KIT-SEA-1 | 맵, 배경 | 바다와 항해 벽 패널. 문 있는 벽과 막힌 벽 두 종류 | 검토 | [시안 3종](../../../AssetLab/1F/kit-sea/KIT-SEA-1-walls/Preview.png) |
+| KIT-SEA-2 | 맵, 배경 | 바다와 항해 기본 바닥 타일과 테두리 | 검토 | [시안 3종](../../../AssetLab/1F/kit-sea/KIT-SEA-2-floor/Preview.png) |
+| KIT-SEA-3 | 맵, 배경 | 바다와 항해 기본 천장, 보, 간접등 | 검토 | [시안 3종](../../../AssetLab/1F/kit-sea/KIT-SEA-3-ceiling/Preview.png) |
+| KIT-SEA-4 | 맵, 배경 | 바다와 항해 방 안쪽 문틀과 모서리 기둥 | 검토 | [시안 2종](../../../AssetLab/1F/kit-sea/KIT-SEA-4-trim/Preview.png) |
+| KIT-SEA-5 | 맵, 배경 | 바다와 항해 반복용 벽 장식 3종 | 검토 | [시안 3종](../../../AssetLab/1F/kit-sea/KIT-SEA-5-ornaments/Preview.png) |
 
 ## 10 고래와 바다
 
