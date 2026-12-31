@@ -31,8 +31,8 @@
 | 10-R3 | 유물, 소형 | 흰동가리 | 검토 | [시안](../../../AssetLab/1F/10-whale/10-R3-clownfish/Preview.png) |
 | 10-R4 | 유물, 소형 | 불가사리 | 검토 | [시안](../../../AssetLab/1F/10-whale/10-R4-starfish/Preview.png) |
 | 10-R5 | 유물, 소형 | 가오리 | 검토 | [시안](../../../AssetLab/1F/10-whale/10-R5-ray/Preview.png) |
-| 10-R6 | 유물, 소형 | 달해파리 | 제작 중 | |
-| 10-R7 | 유물, 소형 | 바다숲 | 대기 | |
+| 10-R6 | 유물, 소형 | 달해파리 | 검토 | [시안](../../../AssetLab/1F/10-whale/10-R6-moon-jelly/Preview.png) |
+| 10-R7 | 유물, 소형 | 바다숲 | 제작 중 | |
 
 ## 11 항해와 등대
 
