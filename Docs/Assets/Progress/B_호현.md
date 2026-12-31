@@ -34,14 +34,14 @@
 | 14-M1 | 맵, 배경 | 벽 배경 그림: 안개 낀 깊은 숲 풍경 | 검토 | [벽 배경 원화](../../../AssetLab/1F/14-forest/14-M1-backdrop/Backdrop.png) |
 | 14-M2 | 맵, 배경 | 바닥과 천장 포인트: 낙엽 바닥 문양, 나뭇잎 그늘 천장 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/14-forest/14-M2-floor-canopy/Preview.png) |
 | 14-M3 | 맵, 배경 | 방 전용 장식: 쓰러진 통나무, 이끼 바위 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/14-forest/14-M3-understory/Preview.png) |
-| 14-R0 | 유물, 대형 | 천년고목 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/14-forest/14-R0-eldertree/Preview.png) |
-| 14-R1 | 유물, 대형 | 버섯숲 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/14-forest/14-R1-mushroomgrove/Preview.png) |
-| 14-R2 | 유물, 소형 | 솔방울 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/14-forest/14-R2-pinecone/Preview.png) |
-| 14-R3 | 유물, 소형 | 도토리 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/14-forest/14-R3-acorn/Preview.png) |
-| 14-R4 | 유물, 소형 | 고사리 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/14-forest/14-R4-fern/Preview.png) |
-| 14-R5 | 유물, 소형 | 꾀꼬리버섯 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/14-forest/14-R5-chanterelle/Preview.png) |
-| 14-R6 | 유물, 소형 | 가문비나무 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/14-forest/14-R6-spruce/Preview.png) |
-| 14-R7 | 유물, 소형 | 부엉이 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/14-forest/14-R7-owl/Preview.png) |
+| 14-R0 | 유물, 대형 | 천년고목 | 검토 | [천년고목 렌더](../../../AssetLab/1F/14-forest/14-R0-eldertree/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/14-forest/14-R0-eldertree/INFO.md) |
+| 14-R1 | 유물, 대형 | 버섯숲 | 검토 | [버섯숲 렌더](../../../AssetLab/1F/14-forest/14-R1-mushroomgrove/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/14-forest/14-R1-mushroomgrove/INFO.md) |
+| 14-R2 | 유물, 소형 | 솔방울 | 검토 | [솔방울 렌더](../../../AssetLab/1F/14-forest/14-R2-pinecone/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/14-forest/14-R2-pinecone/INFO.md) |
+| 14-R3 | 유물, 소형 | 도토리 | 검토 | [도토리 렌더](../../../AssetLab/1F/14-forest/14-R3-acorn/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/14-forest/14-R3-acorn/INFO.md) |
+| 14-R4 | 유물, 소형 | 고사리 | 검토 | [고사리 렌더](../../../AssetLab/1F/14-forest/14-R4-fern/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/14-forest/14-R4-fern/INFO.md) |
+| 14-R5 | 유물, 소형 | 꾀꼬리버섯 | 검토 | [꾀꼬리버섯 렌더](../../../AssetLab/1F/14-forest/14-R5-chanterelle/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/14-forest/14-R5-chanterelle/INFO.md) |
+| 14-R6 | 유물, 소형 | 가문비나무 | 검토 | [가문비나무 렌더](../../../AssetLab/1F/14-forest/14-R6-spruce/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/14-forest/14-R6-spruce/INFO.md) |
+| 14-R7 | 유물, 소형 | 부엉이 | 검토 | [부엉이 렌더](../../../AssetLab/1F/14-forest/14-R7-owl/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/14-forest/14-R7-owl/INFO.md) |
 
 ## 15 꽃과 나비
 
