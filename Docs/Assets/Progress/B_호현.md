@@ -52,14 +52,14 @@
 | 15-M1 | 맵, 배경 | 벽 배경 그림: 봄 들판과 언덕 풍경 | 검토 | [벽 배경 원화](../../../AssetLab/1F/15-flower/15-M1-backdrop/Backdrop.png) |
 | 15-M2 | 맵, 배경 | 바닥과 천장 포인트: 꽃잎 바닥 문양, 온실 유리 천장 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/15-flower/15-M2-floor-glass/Preview.png) |
 | 15-M3 | 맵, 배경 | 방 전용 장식: 풀 화단, 낮은 정원 울타리 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/15-flower/15-M3-garden/Preview.png) |
-| 15-R0 | 유물, 대형 | 야생화 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/15-flower/15-R0-wildflowers/Preview.png) |
-| 15-R1 | 유물, 대형 | 호랑나비 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/15-flower/15-R1-swallowtail/Preview.png) |
-| 15-R2 | 유물, 소형 | 튤립 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/15-flower/15-R2-tulip/Preview.png) |
-| 15-R3 | 유물, 소형 | 데이지 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/15-flower/15-R3-daisy/Preview.png) |
-| 15-R4 | 유물, 소형 | 해바라기 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/15-flower/15-R4-sunflower/Preview.png) |
-| 15-R5 | 유물, 소형 | 꿀벌 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/15-flower/15-R5-honeybee/Preview.png) |
-| 15-R6 | 유물, 소형 | 잠자리 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/15-flower/15-R6-dragonfly/Preview.png) |
-| 15-R7 | 유물, 소형 | 무당벌레 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/15-flower/15-R7-ladybird/Preview.png) |
+| 15-R0 | 유물, 대형 | 야생화 | 검토 | [야생화 렌더](../../../AssetLab/1F/15-flower/15-R0-wildflowers/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R0-wildflowers/INFO.md) |
+| 15-R1 | 유물, 대형 | 호랑나비 | 검토 | [호랑나비 렌더](../../../AssetLab/1F/15-flower/15-R1-swallowtail/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R1-swallowtail/INFO.md) |
+| 15-R2 | 유물, 소형 | 튤립 | 검토 | [튤립 렌더](../../../AssetLab/1F/15-flower/15-R2-tulip/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R2-tulip/INFO.md) |
+| 15-R3 | 유물, 소형 | 데이지 | 검토 | [데이지 렌더](../../../AssetLab/1F/15-flower/15-R3-daisy/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R3-daisy/INFO.md) |
+| 15-R4 | 유물, 소형 | 해바라기 | 검토 | [해바라기 렌더](../../../AssetLab/1F/15-flower/15-R4-sunflower/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R4-sunflower/INFO.md) |
+| 15-R5 | 유물, 소형 | 꿀벌 | 검토 | [꿀벌 렌더](../../../AssetLab/1F/15-flower/15-R5-honeybee/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R5-honeybee/INFO.md) |
+| 15-R6 | 유물, 소형 | 잠자리 | 검토 | [잠자리 렌더](../../../AssetLab/1F/15-flower/15-R6-dragonfly/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R6-dragonfly/INFO.md) |
+| 15-R7 | 유물, 소형 | 무당벌레 | 검토 | [무당벌레 렌더](../../../AssetLab/1F/15-flower/15-R7-ladybird/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R7-ladybird/INFO.md) |
 
 ## KIT-HER 전통 건축 관 공용 세트
 
