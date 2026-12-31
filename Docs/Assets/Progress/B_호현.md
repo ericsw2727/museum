@@ -125,7 +125,7 @@
 | 04-R4 | 유물, 소형 | 거북상 | 검토 | [거북상 렌더](../../../AssetLab/1F/04-pavilion/04-R4-stoneturtle/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/04-pavilion/04-R4-stoneturtle/INFO.md) |
 | 04-R5 | 유물, 소형 | 청자화병 | 검토 | [청자화병 렌더](../../../AssetLab/1F/04-pavilion/04-R5-celadonvase/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/04-pavilion/04-R5-celadonvase/INFO.md) |
 | 04-R6 | 유물, 소형 | 돌다리 | 검토 | [돌다리 렌더](../../../AssetLab/1F/04-pavilion/04-R6-stonebridge/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/04-pavilion/04-R6-stonebridge/INFO.md) |
-| 04-R7 | 유물, 소형 | 죽간 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R7-bambooslips/Preview.png) |
+| 04-R7 | 유물, 소형 | 죽간 | 검토 | [죽간 렌더](../../../AssetLab/1F/04-pavilion/04-R7-bambooslips/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/04-pavilion/04-R7-bambooslips/INFO.md) |
 
 ## 05 한옥과 민가
 
