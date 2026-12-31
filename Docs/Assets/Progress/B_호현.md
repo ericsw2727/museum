@@ -142,5 +142,5 @@
 | 05-R3 | 유물, 소형 | 반닫이 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/05-hanok/05-R3-bandaji/Preview.png) |
 | 05-R4 | 유물, 소형 | 맷돌 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/05-hanok/05-R4-millstone/Preview.png) |
 | 05-R5 | 유물, 소형 | 절구 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/05-hanok/05-R5-mortar/Preview.png) |
-| 05-R6 | 유물, 소형 | 호롱 | 대기 | |
+| 05-R6 | 유물, 소형 | 호롱 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/05-hanok/05-R6-oillamp/Preview.png) |
 | 05-R7 | 유물, 소형 | 물지게 | 대기 | |
