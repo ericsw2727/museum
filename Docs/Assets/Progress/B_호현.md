@@ -118,7 +118,7 @@
 | 04-M1 | 맵, 배경 | 벽 배경 그림: 연못과 버드나무 풍경 | 검토 | [벽 배경 원화](../../../AssetLab/1F/04-pavilion/04-M1-backdrop/Backdrop.png) |
 | 04-M2 | 맵, 배경 | 바닥과 천장 포인트: 물길 바닥 문양, 물빛 천장 조명 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/04-pavilion/04-M2-floor-water/Preview.png) |
 | 04-M3 | 맵, 배경 | 방 전용 장식: 갈대 묶음, 연못가 바위 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/04-pavilion/04-M3-pond/Preview.png) |
-| 04-R0 | 유물, 대형 | 육각정 | 대기 | |
+| 04-R0 | 유물, 대형 | 육각정 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R0-hexpavilion/Preview.png) |
 | 04-R1 | 유물, 대형 | 무지개다리 | 대기 | |
 | 04-R2 | 유물, 소형 | 팔각등 | 대기 | |
 | 04-R3 | 유물, 소형 | 합죽선 | 대기 | |
