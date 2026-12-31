@@ -88,7 +88,7 @@
 | 02-R3 | 유물, 소형 | 연꽃막새 | 검토 | [연꽃막새 렌더](../../../AssetLab/1F/02-palace/02-R3-lotustile/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/02-palace/02-R3-lotustile/INFO.md) |
 | 02-R4 | 유물, 소형 | 궁중등 | 검토 | [궁중등 렌더](../../../AssetLab/1F/02-palace/02-R4-palacelantern/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/02-palace/02-R4-palacelantern/INFO.md) |
 | 02-R5 | 유물, 소형 | 향로 | 완료 | 성원이 만든 월해향로를 적용함. 새로 만들지 않아도 됨 |
-| 02-R6 | 유물, 소형 | 오방부채 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/02-palace/02-R6-fivecolors/Preview.png) |
+| 02-R6 | 유물, 소형 | 오방부채 | 검토 | [오방부채 렌더](../../../AssetLab/1F/02-palace/02-R6-fivecolors/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/02-palace/02-R6-fivecolors/INFO.md) |
 | 02-R7 | 유물, 소형 | 나전함 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/02-palace/02-R7-lacquerbox/Preview.png) |
 
 ## 03 탑과 종각
