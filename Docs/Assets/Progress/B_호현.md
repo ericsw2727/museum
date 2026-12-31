@@ -120,7 +120,7 @@
 | 04-M3 | 맵, 배경 | 방 전용 장식: 갈대 묶음, 연못가 바위 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/04-pavilion/04-M3-pond/Preview.png) |
 | 04-R0 | 유물, 대형 | 육각정 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R0-hexpavilion/Preview.png) |
 | 04-R1 | 유물, 대형 | 무지개다리 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R1-rainbowbridge/Preview.png) |
-| 04-R2 | 유물, 소형 | 팔각등 | 대기 | |
+| 04-R2 | 유물, 소형 | 팔각등 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R2-octagonlamp/Preview.png) |
 | 04-R3 | 유물, 소형 | 합죽선 | 대기 | |
 | 04-R4 | 유물, 소형 | 거북상 | 대기 | |
 | 04-R5 | 유물, 소형 | 청자화병 | 대기 | |
