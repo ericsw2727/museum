@@ -123,7 +123,7 @@
 | 04-R2 | 유물, 소형 | 팔각등 | 검토 | [팔각등 렌더](../../../AssetLab/1F/04-pavilion/04-R2-octagonlamp/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/04-pavilion/04-R2-octagonlamp/INFO.md) |
 | 04-R3 | 유물, 소형 | 합죽선 | 검토 | [합죽선 렌더](../../../AssetLab/1F/04-pavilion/04-R3-bamboofan/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/04-pavilion/04-R3-bamboofan/INFO.md) |
 | 04-R4 | 유물, 소형 | 거북상 | 검토 | [거북상 렌더](../../../AssetLab/1F/04-pavilion/04-R4-stoneturtle/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/04-pavilion/04-R4-stoneturtle/INFO.md) |
-| 04-R5 | 유물, 소형 | 청자화병 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R5-celadonvase/Preview.png) |
+| 04-R5 | 유물, 소형 | 청자화병 | 검토 | [청자화병 렌더](../../../AssetLab/1F/04-pavilion/04-R5-celadonvase/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/04-pavilion/04-R5-celadonvase/INFO.md) |
 | 04-R6 | 유물, 소형 | 돌다리 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R6-stonebridge/Preview.png) |
 | 04-R7 | 유물, 소형 | 죽간 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R7-bambooslips/Preview.png) |
 
