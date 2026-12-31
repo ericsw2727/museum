@@ -64,8 +64,8 @@
 | 12-R0 | 유물, 대형 | 잠수정 | 검토 | [시안](../../../AssetLab/1F/12-deepsea/12-R0-submersible/Preview.png) |
 | 12-R1 | 유물, 대형 | 대왕오징어 | 검토 | [시안](../../../AssetLab/1F/12-deepsea/12-R1-giant-squid/Preview.png) |
 | 12-R2 | 유물, 소형 | 초롱아귀 | 검토 | [시안](../../../AssetLab/1F/12-deepsea/12-R2-angler/Preview.png) |
-| 12-R3 | 유물, 소형 | 꼴뚜기 | 제작 중 | |
-| 12-R4 | 유물, 소형 | 빛해파리 | 대기 | |
+| 12-R3 | 유물, 소형 | 꼴뚜기 | 검토 | [시안](../../../AssetLab/1F/12-deepsea/12-R3-bobtail/Preview.png) |
+| 12-R4 | 유물, 소형 | 빛해파리 | 제작 중 | |
 | 12-R5 | 유물, 소형 | 열수 분출공 | 대기 | |
 | 12-R6 | 유물, 소형 | 잠수구 | 대기 | |
 | 12-R7 | 유물, 소형 | 관벌레 | 대기 | |
