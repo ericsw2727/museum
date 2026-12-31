@@ -118,14 +118,14 @@
 | 04-M1 | 맵, 배경 | 벽 배경 그림: 연못과 버드나무 풍경 | 검토 | [벽 배경 원화](../../../AssetLab/1F/04-pavilion/04-M1-backdrop/Backdrop.png) |
 | 04-M2 | 맵, 배경 | 바닥과 천장 포인트: 물길 바닥 문양, 물빛 천장 조명 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/04-pavilion/04-M2-floor-water/Preview.png) |
 | 04-M3 | 맵, 배경 | 방 전용 장식: 갈대 묶음, 연못가 바위 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/04-pavilion/04-M3-pond/Preview.png) |
-| 04-R0 | 유물, 대형 | 육각정 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R0-hexpavilion/Preview.png) |
-| 04-R1 | 유물, 대형 | 무지개다리 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R1-rainbowbridge/Preview.png) |
-| 04-R2 | 유물, 소형 | 팔각등 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R2-octagonlamp/Preview.png) |
-| 04-R3 | 유물, 소형 | 합죽선 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R3-bamboofan/Preview.png) |
-| 04-R4 | 유물, 소형 | 거북상 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R4-stoneturtle/Preview.png) |
-| 04-R5 | 유물, 소형 | 청자화병 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R5-celadonvase/Preview.png) |
-| 04-R6 | 유물, 소형 | 돌다리 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R6-stonebridge/Preview.png) |
-| 04-R7 | 유물, 소형 | 죽간 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/04-pavilion/04-R7-bambooslips/Preview.png) |
+| 04-R0 | 유물, 대형 | 육각정 | 검토 | [육각정 렌더](../../../AssetLab/1F/04-pavilion/04-R0-hexpavilion/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/04-pavilion/04-R0-hexpavilion/INFO.md) |
+| 04-R1 | 유물, 대형 | 무지개다리 | 검토 | [무지개다리 렌더](../../../AssetLab/1F/04-pavilion/04-R1-rainbowbridge/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/04-pavilion/04-R1-rainbowbridge/INFO.md) |
+| 04-R2 | 유물, 소형 | 팔각등 | 검토 | [팔각등 렌더](../../../AssetLab/1F/04-pavilion/04-R2-octagonlamp/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/04-pavilion/04-R2-octagonlamp/INFO.md) |
+| 04-R3 | 유물, 소형 | 합죽선 | 검토 | [합죽선 렌더](../../../AssetLab/1F/04-pavilion/04-R3-bamboofan/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/04-pavilion/04-R3-bamboofan/INFO.md) |
+| 04-R4 | 유물, 소형 | 거북상 | 검토 | [거북상 렌더](../../../AssetLab/1F/04-pavilion/04-R4-stoneturtle/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/04-pavilion/04-R4-stoneturtle/INFO.md) |
+| 04-R5 | 유물, 소형 | 청자화병 | 검토 | [청자화병 렌더](../../../AssetLab/1F/04-pavilion/04-R5-celadonvase/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/04-pavilion/04-R5-celadonvase/INFO.md) |
+| 04-R6 | 유물, 소형 | 돌다리 | 검토 | [돌다리 렌더](../../../AssetLab/1F/04-pavilion/04-R6-stonebridge/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/04-pavilion/04-R6-stonebridge/INFO.md) |
+| 04-R7 | 유물, 소형 | 죽간 | 검토 | [죽간 렌더](../../../AssetLab/1F/04-pavilion/04-R7-bambooslips/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/04-pavilion/04-R7-bambooslips/INFO.md) |
 
 ## 05 한옥과 민가
 
