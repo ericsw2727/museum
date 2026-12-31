@@ -49,8 +49,8 @@
 | 11-R3 | 유물, 소형 | 구명환 | 검토 | [시안](../../../AssetLab/1F/11-voyage/11-R3-lifebuoy/Preview.png) |
 | 11-R4 | 유물, 소형 | 선종 | 검토 | [시안](../../../AssetLab/1F/11-voyage/11-R4-bell/Preview.png) |
 | 11-R5 | 유물, 소형 | 나침반 | 검토 | [시안](../../../AssetLab/1F/11-voyage/11-R5-compass/Preview.png) |
-| 11-R6 | 유물, 소형 | 조타륜 | 제작 중 | |
-| 11-R7 | 유물, 소형 | 망원경 | 대기 | |
+| 11-R6 | 유물, 소형 | 조타륜 | 검토 | [시안](../../../AssetLab/1F/11-voyage/11-R6-wheel/Preview.png) |
+| 11-R7 | 유물, 소형 | 망원경 | 제작 중 | |
 
 ## 12 심해 탐사
 
