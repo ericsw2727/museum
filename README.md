@@ -107,6 +107,8 @@ M 키를 누르고 있으면 두 층의 안내도에 방별 완성도와 청소 
 
 ## 에셋과 코드
 
+`AssetLab`의 시안 모델을 게임에 넣기 전에는 [경량화 목록](AssetLab/README.md)을 먼저 확인하세요. 줄여야 하는 모델, 현재 삼각형 수, 목표와 작업 방법이 있습니다.
+
 수첩, 장비와 소품, 박스 신입의 표정은 [FieldKit](Assets/Resources/FieldKit)의 투명 PNG 5장을 사용합니다. [제작 기록](Tools/FieldKitPrompts.md)과 [글꼴 라이선스](Docs/Type/Jua-OFL.txt)를 함께 제공합니다.
 
 | 위치 | 내용 |
