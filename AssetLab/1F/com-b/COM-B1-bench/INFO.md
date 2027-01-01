@@ -1,20 +1,29 @@
-# COM-B1 관람 의자. 관별 방석 색 변형
+# COM-B1 관람 의자 4종
 
-설호현, `art/b-com-b`, 1층 맵, 배경
+설호현 · `art/b-com-b-furniture` · 1층 공용 가구
 
-호두나무 좌판과 황동 발굽 위에 방석 세 장을 얹었다. 방석과 테두리는 MuseumPlan의 Accent와 Pale을 썼다. 좌상부터 전통 건축, 우리 음악, 자연사, 바다와 항해 순서다. 외곽 3.36 × 1.08m, 높이 0.637m이며 기존 Bench 중심에 놓는다.
+[네 의자를 함께 놓은 모습](Preview.png) · [의자 다리 확대](BenchHeritageCrown.png)
 
-[모델 렌더](Preview.png) 순서로 정리했다. 단위는 m이며 위는 +Y, 앞은 -Z다.
+전시관마다 방석 색과 자수만 다르고 몸체는 같다. 기준점은 바닥 중심이며 기존 Bench 자리에 놓는다.
 
-| GLB | 삼각형 | 폭 × 높이 × 깊이 |
-|---|---:|---|
-| [BenchHeritage.glb](BenchHeritage.glb) | 1,616 | 3.360 × 0.637 × 1.080 |
-| [BenchMusic.glb](BenchMusic.glb) | 1,616 | 3.360 × 0.637 × 1.080 |
-| [BenchNature.glb](BenchNature.glb) | 1,616 | 3.360 × 0.637 × 1.080 |
-| [BenchSea.glb](BenchSea.glb) | 1,616 | 3.360 × 0.637 × 1.080 |
+| 모델 | 전시관 | 방석 색과 자수 | 캡처 | 삼각형 수 | 폭 × 높이 × 깊이 |
+| --- | --- | --- | --- | ---: | --- |
+| [BenchHeritage.glb](BenchHeritage.glb) | 전통 건축 | 주홍, 연꽃 | [전체](BenchHeritage.png) · [자수](BenchHeritageDetail.png) | 151,206 | 3.360 × 0.637 × 1.080 m |
+| [BenchMusic.glb](BenchMusic.glb) | 우리 음악 | 청록, 삼태극 | [전체](BenchMusic.png) · [자수](BenchMusicDetail.png) | 167,196 | 3.360 × 0.637 × 1.080 m |
+| [BenchNature.glb](BenchNature.glb) | 자연사 | 초록, 참나무 잎과 도토리 | [전체](BenchNature.png) · [자수](BenchNatureDetail.png) | 165,570 | 3.360 × 0.637 × 1.080 m |
+| [BenchSea.glb](BenchSea.glb) | 바다와 항해 | 파랑, 나침반과 물결 | [전체](BenchSea.png) · [자수](BenchSeaDetail.png) | 217,740 | 3.360 × 0.637 × 1.080 m |
 
-## 제작 및 확인
+## 제작과 출처
 
-- [전시실 명세](../../../../Docs/Design/16-galleries.md)와 [MuseumCampus.cs](../../../../Assets/_Project/Code/World/Building/MuseumCampus.cs)를 참고했다. 설호현 담당 시안으로 Codex와 Python, NumPy를 사용해 직접 형상을 만들고 단색 재질 하나에 정점 색을 입혔다. 외부 모델과 텍스처는 쓰지 않았다.
-- GLB를 다시 읽어 .NET 렌더러로 캡처했다. Unity 임포트, 빌드, 자동 완주, 게임 적용 검사는 시안 단계라 안 함.
-- 다음 작업은 팀원 검토 후 게임용 크기, 재질과 배치를 확정하는 것이다.
+- [전시실 명세](../../../../Docs/Design/16-galleries.md)와 [진행표](../../../../Docs/Assets/Progress/B_호현.md)의 ‘관람 의자, 관별 방석 색 변형’을 바탕으로 만든 창작 시안이다. 기존 시안의 크기와 파일 이름을 유지했다. 방석과 테두리 색은 기존 시안이 쓰던 MuseumPlan의 Accent와 Pale 색을 바탕으로 조금 진하게 조정했다.
+- 몸체는 호두나무 좌판과 허리가 잘록한 다리 두 개로 이루어진다. 좌판 옆면에 놋쇠 선을 두르고 다리에 놋쇠 굽을 씌웠다. 다리 바깥쪽에는 안상 무늬를 새겼고, 두 다리를 잇는 가로대는 끝을 다리 밖으로 빼 놋쇠 쐐기를 꽂은 모양이다.
+- 방석 세 장은 네 곳을 단추로 눌러 누빈 모양이다. 가장자리에는 밝은 색 끈을 두르고, 가운데 자수는 실제로 도드라진 형상으로 만들었다.
+- [금관 제작 예제](../../../../Tools/AssetExamples/Crown/)와 앞서 만든 유물의 제작 방식을 활용했다. 로컬 stdio MCP 서버로 Blender 5.2.3 LTS를 실행하고 AI 에이전트가 작성한 Python 코드(NumPy, Pillow)로 메시와 텍스처를 만들었다. 외부 모델이나 이미지는 쓰지 않았다.
+- 네 모델 모두 나무 색상 맵과 나무, 천, 청동, 화강암 노멀맵을 1024 × 1024로 내장했다. 방석과 자수 색, 오목한 곳의 그늘은 정점 색상에 담았다.
+
+## 확인 결과와 다음 작업
+
+- 빈 Blender 장면에 GLB를 다시 열어 크기와 원점, 정점 색상, 내장 이미지를 확인했다. 뒤집힌 면이 없는지도 부품별로 검사했다. 모든 캡처는 다시 불러온 모델을 Cycles로 렌더링한 결과다.
+- BenchMusic은 삼태극 자수의 밑면 18개 면에서 면 방향과 음영 방향이 어긋난다. 방석 천 아래에 묻혀 보이지 않는다.
+- 자수 높이에 맞춰 전체 높이를 0.637m로 맞췄기 때문에 좌판 윗면 높이가 의자마다 최대 16mm 다르다. 게임용으로 삼각형을 줄일 때 함께 맞춘다.
+- 시안 단계이므로 Unity 임포트, 충돌체 확인, 빌드와 자동 완주는 안 함. 게임 적용 전에 삼각형 수를 줄이고 전시실 배치를 확인한다.

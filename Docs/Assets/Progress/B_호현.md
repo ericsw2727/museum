@@ -10,7 +10,7 @@
 
 | 번호 | 구분 | 만들 것 | 상태 | 메모 |
 |---|---|---|---|---|
-| COM-B1 | 맵, 배경 | 관람 의자. 관별 방석 색 변형 | 검토 | [모델 4종 및 렌더](../../../AssetLab/1F/com-b/COM-B1-bench/Preview.png) |
+| COM-B1 | 맵, 배경 | 관람 의자. 관별 방석 색 변형 | 검토 | [관람 의자 4종 렌더](../../../AssetLab/1F/com-b/COM-B1-bench/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/com-b/COM-B1-bench/INFO.md) |
 | COM-B2 | 맵, 배경 | 화분 3종. 로비, 대회랑, 전시실 공용 | 검토 | [모델 3종 및 렌더](../../../AssetLab/1F/com-b/COM-B2-planters/Preview.png) |
 
 ## KIT-NAT 자연사 관 공용 세트
