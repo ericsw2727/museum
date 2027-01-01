@@ -21,11 +21,11 @@
 
 | 번호 | 구분 | 만들 것 | 상태 | 메모 |
 |---|---|---|---|---|
-| KIT-MUS-1 | 맵, 배경 | 우리 음악 벽 패널. 문 있는 벽과 막힌 벽 두 종류 | 대기 | |
-| KIT-MUS-2 | 맵, 배경 | 우리 음악 기본 바닥 타일과 테두리 | 대기 | |
-| KIT-MUS-3 | 맵, 배경 | 우리 음악 기본 천장, 보, 간접등 | 대기 | |
-| KIT-MUS-4 | 맵, 배경 | 우리 음악 방 안쪽 문틀과 모서리 기둥 | 대기 | |
-| KIT-MUS-5 | 맵, 배경 | 우리 음악 반복용 벽 장식 3종 | 대기 | |
+| KIT-MUS-1 | 맵, 배경 | 우리 음악 벽 패널. 문 있는 벽과 막힌 벽 두 종류 | 검토 | [시안](../../../AssetLab/1F/kit-mus/KIT-MUS-1-walls/Preview.png) |
+| KIT-MUS-2 | 맵, 배경 | 우리 음악 기본 바닥 타일과 테두리 | 검토 | [시안](../../../AssetLab/1F/kit-mus/KIT-MUS-2-floor/Preview.png) |
+| KIT-MUS-3 | 맵, 배경 | 우리 음악 기본 천장, 보, 간접등 | 검토 | [시안](../../../AssetLab/1F/kit-mus/KIT-MUS-3-ceiling/Preview.png) |
+| KIT-MUS-4 | 맵, 배경 | 우리 음악 방 안쪽 문틀과 모서리 기둥 | 검토 | [시안](../../../AssetLab/1F/kit-mus/KIT-MUS-4-frame/Preview.png) |
+| KIT-MUS-5 | 맵, 배경 | 우리 음악 반복용 벽 장식 3종 | 검토 | [시안](../../../AssetLab/1F/kit-mus/KIT-MUS-5-ornaments/Preview.png) |
 
 ## 06 북과 장단
 
