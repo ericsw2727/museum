@@ -77,7 +77,7 @@
 | 번호 | 구분 | 만들 것 | 상태 | 메모 |
 |---|---|---|---|---|
 | 13-M1 | 맵, 배경 | 벽 배경 그림: 얕은 바다 석호 풍경 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-M1-lagoon/Lagoon.png) |
-| 13-M2 | 맵, 배경 | 바닥과 천장 포인트: 조개껍데기 모자이크 바닥, 물빛 천장 조명 | 제작 중 | |
+| 13-M2 | 맵, 배경 | 바닥과 천장 포인트: 조개껍데기 모자이크 바닥, 물빛 천장 조명 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-M2-shellfloor-lagoonlight/Preview.png) |
 | 13-M3 | 맵, 배경 | 방 전용 장식: 모래 언덕, 산호 없는 석회 바위 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-M3-shore/Preview.png) |
 | 13-R0 | 유물, 대형 | 앵무조개 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-R0-nautilus/Preview.png) |
 | 13-R1 | 유물, 대형 | 산호초 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-R1-coralreef/Preview.png) |
