@@ -85,7 +85,7 @@
 | 13-R3 | 유물, 소형 | 가리비 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-R3-scallop/Preview.png) |
 | 13-R4 | 유물, 소형 | 부채산호 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-R4-seafan/Preview.png) |
 | 13-R5 | 유물, 소형 | 말미잘 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-R5-anemone/Preview.png) |
-| 13-R6 | 유물, 소형 | 관산호 | 대기 | |
+| 13-R6 | 유물, 소형 | 관산호 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-R6-tubecoral/Preview.png) |
 | 13-R7 | 유물, 소형 | 소라 | 대기 | |
 
 ## 01 유물 복원실
