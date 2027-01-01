@@ -23,7 +23,7 @@
 | KIT-NAT-2 | 맵, 배경 | 자연사 기본 바닥 타일과 테두리 | 검토 | [바닥 렌더](../../../AssetLab/1F/kit-nat/KIT-NAT-2-floor/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/kit-nat/KIT-NAT-2-floor/INFO.md) |
 | KIT-NAT-3 | 맵, 배경 | 자연사 기본 천장, 보, 간접등 | 검토 | [천장 렌더](../../../AssetLab/1F/kit-nat/KIT-NAT-3-ceiling/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/kit-nat/KIT-NAT-3-ceiling/INFO.md) |
 | KIT-NAT-4 | 맵, 배경 | 자연사 방 안쪽 문틀과 모서리 기둥 | 검토 | [문틀과 구석 기둥 렌더](../../../AssetLab/1F/kit-nat/KIT-NAT-4-frame/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/kit-nat/KIT-NAT-4-frame/INFO.md) |
-| KIT-NAT-5 | 맵, 배경 | 자연사 반복용 벽 장식 3종 | 검토 | [모델 3종 및 렌더](../../../AssetLab/1F/kit-nat/KIT-NAT-5-motifs/Preview.png) |
+| KIT-NAT-5 | 맵, 배경 | 자연사 반복용 벽 장식 3종 | 검토 | [벽 장식 3종 렌더](../../../AssetLab/1F/kit-nat/KIT-NAT-5-motifs/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/kit-nat/KIT-NAT-5-motifs/INFO.md) |
 
 ## 14 거목과 숲
 
