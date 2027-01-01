@@ -81,7 +81,7 @@
 | 13-M3 | 맵, 배경 | 방 전용 장식: 모래 언덕, 산호 없는 석회 바위 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-M3-shore/Preview.png) |
 | 13-R0 | 유물, 대형 | 앵무조개 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-R0-nautilus/Preview.png) |
 | 13-R1 | 유물, 대형 | 산호초 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-R1-coralreef/Preview.png) |
-| 13-R2 | 유물, 소형 | 진주조개 | 대기 | |
+| 13-R2 | 유물, 소형 | 진주조개 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-R2-pearloyster/Preview.png) |
 | 13-R3 | 유물, 소형 | 가리비 | 대기 | |
 | 13-R4 | 유물, 소형 | 부채산호 | 대기 | |
 | 13-R5 | 유물, 소형 | 말미잘 | 대기 | |
