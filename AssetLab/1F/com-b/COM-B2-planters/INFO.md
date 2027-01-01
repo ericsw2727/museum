@@ -1,19 +1,30 @@
-# COM-B2 화분 3종. 로비, 대회랑, 전시실 공용
+# COM-B2 화분 3종
 
-설호현, `art/b-com-b`, 1층 맵, 배경
+설호현 · `art/b-com-b-furniture` · 1층 로비, 대회랑, 전시실 공용
 
-기존 Planter의 높이 약 0.9m 화분을 기준으로 물레 성형 단면과 금색 띠를 만들고 잎을 접었다. 왼쪽부터 청자색 가지형, 상아색 넓은잎형, 남색 방사형이다. 큰 잎이 통로 쪽으로 뻗지 않도록 배치한다.
+[세 화분을 함께 놓은 모습](Preview.png)
 
-[모델 렌더](Preview.png) 순서로 정리했다. 단위는 m이며 위는 +Y, 앞은 -Z다.
+화분 높이는 식물을 빼고 약 0.9m다. 기준점은 바닥 높이의 화분 중심축이며, 잎이 한쪽으로 더 뻗은 만큼 전체 외곽의 중심과는 몇 cm 다르다.
 
-| GLB | 삼각형 | 폭 × 높이 × 깊이 |
-|---|---:|---|
-| [PlanterFan.glb](PlanterFan.glb) | 1,976 | 1.566 × 2.612 × 1.587 |
-| [PlanterGrove.glb](PlanterGrove.glb) | 1,360 | 1.228 × 2.405 × 1.156 |
-| [PlanterRosette.glb](PlanterRosette.glb) | 1,288 | 1.342 × 1.820 × 1.428 |
+| 모델 | 화분과 식물 | 캡처 | 삼각형 수 | 폭 × 높이 × 깊이 |
+| --- | --- | --- | ---: | --- |
+| [PlanterFan.glb](PlanterFan.glb) | 청자, 야자 | [전체](PlanterFan.png) · [화분](PlanterFanDetail.png) · [잎](PlanterFanCrown.png) | 291,318 | 1.566 × 2.612 × 1.587 m |
+| [PlanterGrove.glb](PlanterGrove.glb) | 백자, 극락조 | [전체](PlanterGrove.png) · [화분](PlanterGroveDetail.png) · [잎과 꽃](PlanterGroveCrown.png) | 159,960 | 1.228 × 2.405 × 1.156 m |
+| [PlanterRosette.glb](PlanterRosette.glb) | 남색, 둥지고사리 | [전체](PlanterRosette.png) · [화분](PlanterRosetteDetail.png) · [잎](PlanterRosetteCrown.png) | 242,624 | 1.342 × 1.820 × 1.428 m |
 
-## 제작 및 확인
+## 제작과 출처
 
-- [전시실 명세](../../../../Docs/Design/16-galleries.md)와 [MuseumCampus.cs](../../../../Assets/_Project/Code/World/Building/MuseumCampus.cs)를 참고했다. 설호현 담당 시안으로 Codex와 Python, NumPy를 사용해 직접 형상을 만들고 단색 재질 하나에 정점 색을 입혔다. 외부 모델과 텍스처는 쓰지 않았다.
-- GLB를 다시 읽어 .NET 렌더러로 캡처했다. Unity 임포트, 빌드, 자동 완주, 게임 적용 검사는 시안 단계라 안 함.
-- 다음 작업은 팀원 검토 후 게임용 크기, 재질과 배치를 확정하는 것이다.
+- [전시실 명세](../../../../Docs/Design/16-galleries.md)와 [진행표](../../../../Docs/Assets/Progress/B_호현.md)의 ‘화분 3종, 로비와 대회랑, 전시실 공용’을 바탕으로 만든 창작 시안이다. 기존 시안의 크기와 파일 이름, 기준점을 유지했다. 특정 문화재를 복제한 것이 아니라 전통 도자기 무늬에서 착안했다.
+- 청자 화분에는 국화 원무늬와 구름, 작은 꽃을 흰색과 검은색으로 도드라지게 얹고 야자를 심었다.
+- 백자 화분에는 금선을 두른 연꽃잎과 꽃 덩굴이 있는 초록 띠를 둘렀다. 잎이 넓은 극락조에 주황색 꽃 세 송이가 피어 있다.
+- 남색 화분은 여덟 칸으로 골이 진 몸통에 금선과 모란, 물결무늬를 넣고 둥지고사리를 심었다.
+- 세 화분 모두 놋쇠 못을 박은 호두나무 받침에 올렸고, 흙 위에 나무껍질 조각과 자갈, 이끼를 깔았다.
+- [금관 제작 예제](../../../../Tools/AssetExamples/Crown/)와 앞서 만든 유물의 제작 방식을 활용했다. 로컬 stdio MCP 서버로 Blender 5.2.3 LTS를 실행하고 AI 에이전트가 작성한 Python 코드(NumPy, Pillow)로 메시와 텍스처를 만들었다. 외부 모델이나 이미지는 쓰지 않았다.
+- 세 모델 모두 나무와 화강암 색상 맵, 나무와 화강암, 청동 노멀맵을 1024 × 1024로 내장했다. 유약과 무늬, 잎 색, 오목한 곳의 그늘은 정점 색상에 담았다.
+
+## 확인 결과와 다음 작업
+
+- 빈 Blender 장면에 GLB를 다시 열어 크기와 원점, 정점 색상, 내장 이미지를 확인했다. 뒤집힌 면이 없는지도 부품별로 검사했다. 모든 캡처는 다시 불러온 모델을 Cycles로 렌더링한 결과다.
+- PlanterFan 3,247개, PlanterGrove 14개, PlanterRosette 207개 면에서 면 방향과 음영 방향이 어긋난다. 대부분 잎끝의 아주 작은 면이며 렌더에서는 티가 나지 않는다.
+- 잎이 화분보다 넓게 퍼지므로 통로 쪽으로 뻗지 않는지 배치할 때 확인해야 한다.
+- 시안 단계이므로 Unity 임포트, 충돌체 확인, 빌드와 자동 완주는 안 함. 게임 적용 전에 삼각형 수를 줄이고 전시실 배치를 확인한다.
