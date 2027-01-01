@@ -31,9 +31,9 @@
 
 | 번호 | 구분 | 만들 것 | 상태 | 메모 |
 |---|---|---|---|---|
-| 14-M1 | 맵, 배경 | 벽 배경 그림: 안개 낀 깊은 숲 풍경 | 검토 | [벽 배경 원화](../../../AssetLab/1F/14-forest/14-M1-backdrop/Backdrop.png) |
-| 14-M2 | 맵, 배경 | 바닥과 천장 포인트: 낙엽 바닥 문양, 나뭇잎 그늘 천장 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/14-forest/14-M2-floor-canopy/Preview.png) |
-| 14-M3 | 맵, 배경 | 방 전용 장식: 쓰러진 통나무, 이끼 바위 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/14-forest/14-M3-understory/Preview.png) |
+| 14-M1 | 맵, 배경 | 벽 배경 그림: 안개 낀 깊은 숲 풍경 | 검토 | [안개 낀 숲 벽 그림](../../../AssetLab/1F/14-forest/14-M1-backdrop/Backdrop.png) · [제작 기록](../../../AssetLab/1F/14-forest/14-M1-backdrop/INFO.md) |
+| 14-M2 | 맵, 배경 | 바닥과 천장 포인트: 낙엽 바닥 문양, 나뭇잎 그늘 천장 | 검토 | [낙엽 바닥과 나뭇잎 천장 렌더](../../../AssetLab/1F/14-forest/14-M2-floor-canopy/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/14-forest/14-M2-floor-canopy/INFO.md) |
+| 14-M3 | 맵, 배경 | 방 전용 장식: 쓰러진 통나무, 이끼 바위 | 검토 | [쓰러진 통나무와 이끼 바위 렌더](../../../AssetLab/1F/14-forest/14-M3-understory/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/14-forest/14-M3-understory/INFO.md) |
 | 14-R0 | 유물, 대형 | 천년고목 | 검토 | [천년고목 렌더](../../../AssetLab/1F/14-forest/14-R0-eldertree/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/14-forest/14-R0-eldertree/INFO.md) |
 | 14-R1 | 유물, 대형 | 버섯숲 | 검토 | [버섯숲 렌더](../../../AssetLab/1F/14-forest/14-R1-mushroomgrove/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/14-forest/14-R1-mushroomgrove/INFO.md) |
 | 14-R2 | 유물, 소형 | 솔방울 | 검토 | [솔방울 렌더](../../../AssetLab/1F/14-forest/14-R2-pinecone/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/14-forest/14-R2-pinecone/INFO.md) |
