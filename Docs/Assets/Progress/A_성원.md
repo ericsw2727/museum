@@ -97,7 +97,7 @@
 | 01-M01 | 맵, 배경 | 복원실 벽, 나무 살, 바닥, 천장, 기둥 | 검토 | [시안](../../../AssetLab/1F/01-workshop/01-M01-room/Preview.png) |
 | 01-M02 | 맵, 배경 | 북쪽 벽 대형 벽화 | 검토 | [시안](../../../AssetLab/1F/01-workshop/01-M02-mural/Mural.png) |
 | 01-M03 | 맵, 배경 | 왼쪽 창틀과 창밖 정원 배경 | 검토 | [시안](../../../AssetLab/1F/01-workshop/01-M03-window/Garden.png) |
-| 01-M04 | 맵, 배경 | 복원 작업대, 진열대, 포장 상자, 공구 선반 | 대기 | |
+| 01-M04 | 맵, 배경 | 복원 작업대, 진열대, 포장 상자, 공구 선반 | 검토 | [시안](../../../AssetLab/1F/01-workshop/01-M04-furniture/Preview.png) |
 | 01-M05 | 맵, 배경 | 후문 두 짝과 문틀, 지진으로 생긴 벽 균열 | 대기 | |
 | 01-R0 | 유물, 01번 방 | 청화백자 | 검토 | [시안](../../../AssetLab/1F/01-workshop/01-R0-plumjar/Preview.png) |
 | 01-R1 | 유물, 01번 방 | 운학문 청자 | 검토 | [시안](../../../AssetLab/1F/01-workshop/01-R1-cranebottle/Preview.png) |
