@@ -1,19 +1,32 @@
-# KIT-NAT-1 자연사 벽 패널. 문 있는 벽과 막힌 벽 두 종류
+# KIT-NAT-1 자연사관 벽 패널 3종
 
-설호현, `art/b-kit-nat`, 1층 맵, 배경
+설호현 · `art/b-kit-nat-sylvan` · 1층 자연사관 14~17번 방 공용
 
-자연사 관 14~17번 공용으로 녹색 패널과 잎맥을 썼다. 위부터 4m 연장 벽, 16m 막힌 벽, 16m 출입구 벽이다. 24m 벽에는 연장 벽을 X = ±10m에 붙인다. 벽의 뒷면이 Z = 0이고 실내는 -Z다. 문 폭 4.6m, 높이 4.38m다.
+[공용 세트를 조립한 방](Preview.png) · [출입구 쪽](Detail.png) · [방 구석](Crown.png)
 
-[모델 렌더](Preview.png) 순서로 정리했다. 단위는 m이며 위는 +Y, 앞은 -Z다.
+세 그림은 KIT-NAT-1~5를 게임 치수대로 맞춰 본 것이며 이 폴더의 모델은 벽 3종이다.
 
-| GLB | 삼각형 | 폭 × 높이 × 깊이 |
-|---|---:|---|
-| [SylvanExtension.glb](SylvanExtension.glb) | 712 | 4.000 × 7.400 × 0.389 |
-| [SylvanPanel.glb](SylvanPanel.glb) | 2,448 | 16.000 × 7.400 × 0.389 |
-| [SylvanPortal.glb](SylvanPortal.glb) | 2,240 | 16.000 × 7.400 × 0.389 |
+단위는 m이며 위는 +Y, 앞은 -Z다. 벽의 뒷면이 Z = 0이고 실내는 -Z다. 24m 벽에는 연장 벽을 X = ±10m에 붙인다. 출입구는 폭 4.6m, 높이 4.38m다.
 
-## 제작 및 확인
+| 모델 | 내용 | 캡처 | 삼각형 수 | 폭 × 높이 × 깊이 |
+| --- | --- | --- | ---: | --- |
+| [SylvanPanel.glb](SylvanPanel.glb) | 막힌 벽 | [전체](SylvanPanel.png) · [색유리와 띠 장식](SylvanPanelDetail.png) | 216,860 | 16.000 × 7.400 × 0.389 m |
+| [SylvanPortal.glb](SylvanPortal.glb) | 출입구 벽 | [전체](SylvanPortal.png) · [문 위쪽](SylvanPortalDetail.png) | 173,262 | 16.000 × 7.400 × 0.389 m |
+| [SylvanExtension.glb](SylvanExtension.glb) | 연장 벽 | [전체](SylvanExtension.png) · [색유리와 띠 장식](SylvanExtensionDetail.png) · [벽 아래쪽](SylvanExtensionCrown.png) | 56,688 | 4.000 × 7.400 × 0.389 m |
 
-- [전시실 명세](../../../../Docs/Design/16-galleries.md)와 [MuseumWalls.cs](../../../../Assets/_Project/Code/World/Building/MuseumWalls.cs)를 참고했다. 설호현 담당 시안으로 Codex와 Python, NumPy를 사용해 직접 형상을 만들고 단색 재질 하나에 정점 색을 입혔다. 외부 모델과 텍스처는 쓰지 않았다.
-- GLB를 다시 읽어 .NET 렌더러로 캡처했다. Unity 임포트, 빌드, 자동 완주, 게임 적용 검사는 시안 단계라 안 함.
-- 다음 작업은 팀원 검토 후 게임용 크기, 재질과 배치를 확정하는 것이다.
+## 제작과 출처
+
+- [전시실 명세](../../../../Docs/Design/16-galleries.md)와 [진행표](../../../../Docs/Assets/Progress/B_호현.md), [MuseumWalls.cs](../../../../Assets/_Project/Code/World/Building/MuseumWalls.cs)의 치수를 바탕으로 만든 창작 시안이다. 기존 시안의 크기와 파일 이름, 원점을 그대로 유지했다. 아르누보 건축의 식물 장식과 도자기 타일에서 착안했으며 특정 건물을 복제하지 않았다.
+- 4m마다 나무줄기 모양 기둥을 세우고, 아래부터 돌 받침, 암모나이트와 은행잎, 참나무 잎을 붙인 초록 타일, 은행잎 무늬를 찍은 연두색 회벽을 쌓았다.
+- 회벽 위에는 잠자리 날개처럼 나눈 색유리를 끼우고 그 앞으로 가지를 뻗었다. 맨 위에는 은행잎 덩굴과 화석, 나비 메달, 도토리 띠를 둘렀다.
+- 출입구 둘레는 KIT-NAT-4 문틀이 붙는 자리라 평평하게 비워 두었다.
+- [금관 제작 예제](../../../../Tools/AssetExamples/Crown/)와 앞서 만든 유물의 제작 방식을 활용했다. 로컬 stdio MCP 서버로 Blender 5.2.3 LTS를 실행하고 AI 에이전트가 작성한 Python 코드(NumPy, Pillow)로 메시와 텍스처를 만들었다. 외부 모델이나 이미지는 쓰지 않았다.
+- 세 모델 모두 나무와 화강암 색상 맵, 나무와 화강암, 청동 노멀맵을 1024 × 1024로 내장했다. 타일과 잎, 유리 색과 오목한 곳의 그늘은 정점 색상에 담았다.
+
+## 확인 결과와 다음 작업
+
+- 빈 Blender 장면에 GLB를 다시 열어 크기와 원점, 정점 색상, 내장 이미지를 확인했다. 뒤집힌 면이 없는지도 부품별로 검사했다. 모든 캡처는 다시 불러온 모델을 Cycles로 렌더링한 결과다.
+- 출입구 4.6 × 4.38m 안에 들어온 정점이 없다.
+- 작은 면 일부에서 면 방향과 음영 방향이 어긋난다. 막힌 벽 94개, 출입구 벽 68개, 연장 벽 24개이며 렌더에서는 티가 나지 않는다.
+- 색유리는 불투명 재질이며 뒤에서 빛이 비치지 않는다.
+- 시안 단계이므로 Unity 임포트, 충돌체 확인, 빌드와 자동 완주는 안 함. 게임 적용 전에 삼각형 수를 줄이고 전시실 배치를 확인한다.
