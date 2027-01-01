@@ -10,8 +10,8 @@
 
 | 번호 | 구분 | 만들 것 | 상태 | 메모 |
 |---|---|---|---|---|
-| COM-B1 | 맵, 배경 | 관람 의자. 관별 방석 색 변형 | 검토 | [모델 4종 및 렌더](../../../AssetLab/1F/com-b/COM-B1-bench/Preview.png) |
-| COM-B2 | 맵, 배경 | 화분 3종. 로비, 대회랑, 전시실 공용 | 검토 | [모델 3종 및 렌더](../../../AssetLab/1F/com-b/COM-B2-planters/Preview.png) |
+| COM-B1 | 맵, 배경 | 관람 의자. 관별 방석 색 변형 | 검토 | [관람 의자 4종 렌더](../../../AssetLab/1F/com-b/COM-B1-bench/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/com-b/COM-B1-bench/INFO.md) |
+| COM-B2 | 맵, 배경 | 화분 3종. 로비, 대회랑, 전시실 공용 | 검토 | [화분 3종 렌더](../../../AssetLab/1F/com-b/COM-B2-planters/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/com-b/COM-B2-planters/INFO.md) |
 
 ## KIT-NAT 자연사 관 공용 세트
 
@@ -49,9 +49,9 @@
 
 | 번호 | 구분 | 만들 것 | 상태 | 메모 |
 |---|---|---|---|---|
-| 15-M1 | 맵, 배경 | 벽 배경 그림: 봄 들판과 언덕 풍경 | 검토 | [벽 배경 원화](../../../AssetLab/1F/15-flower/15-M1-backdrop/Backdrop.png) |
-| 15-M2 | 맵, 배경 | 바닥과 천장 포인트: 꽃잎 바닥 문양, 온실 유리 천장 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/15-flower/15-M2-floor-glass/Preview.png) |
-| 15-M3 | 맵, 배경 | 방 전용 장식: 풀 화단, 낮은 정원 울타리 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/15-flower/15-M3-garden/Preview.png) |
+| 15-M1 | 맵, 배경 | 벽 배경 그림: 봄 들판과 언덕 풍경 | 검토 | [봄 들판 벽 그림](../../../AssetLab/1F/15-flower/15-M1-backdrop/Backdrop.png) · [제작 기록](../../../AssetLab/1F/15-flower/15-M1-backdrop/INFO.md) |
+| 15-M2 | 맵, 배경 | 바닥과 천장 포인트: 꽃잎 바닥 문양, 온실 유리 천장 | 검토 | [꽃잎 바닥과 유리 천장 렌더](../../../AssetLab/1F/15-flower/15-M2-floor-glass/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-M2-floor-glass/INFO.md) |
+| 15-M3 | 맵, 배경 | 방 전용 장식: 풀 화단, 낮은 정원 울타리 | 검토 | [풀 화단과 정원 울타리 렌더](../../../AssetLab/1F/15-flower/15-M3-garden/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-M3-garden/INFO.md) |
 | 15-R0 | 유물, 대형 | 야생화 | 검토 | [야생화 렌더](../../../AssetLab/1F/15-flower/15-R0-wildflowers/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R0-wildflowers/INFO.md) |
 | 15-R1 | 유물, 대형 | 호랑나비 | 검토 | [호랑나비 렌더](../../../AssetLab/1F/15-flower/15-R1-swallowtail/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R1-swallowtail/INFO.md) |
 | 15-R2 | 유물, 소형 | 튤립 | 검토 | [튤립 렌더](../../../AssetLab/1F/15-flower/15-R2-tulip/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R2-tulip/INFO.md) |
@@ -67,11 +67,11 @@
 
 | 번호 | 구분 | 만들 것 | 상태 | 메모 |
 |---|---|---|---|---|
-| KIT-HER-1 | 맵, 배경 | 전통 건축 벽 패널. 문 있는 벽과 막힌 벽 두 종류 | 검토 | [모델 3종 및 렌더](../../../AssetLab/1F/kit-her/KIT-HER-1-walls/Preview.png) |
-| KIT-HER-2 | 맵, 배경 | 전통 건축 기본 바닥 타일과 테두리 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/kit-her/KIT-HER-2-floor/Preview.png) |
-| KIT-HER-3 | 맵, 배경 | 전통 건축 기본 천장, 보, 간접등 | 검토 | [모델 1종 및 렌더](../../../AssetLab/1F/kit-her/KIT-HER-3-ceiling/Preview.png) |
-| KIT-HER-4 | 맵, 배경 | 전통 건축 방 안쪽 문틀과 모서리 기둥 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/kit-her/KIT-HER-4-frame/Preview.png) |
-| KIT-HER-5 | 맵, 배경 | 전통 건축 반복용 벽 장식 3종 | 검토 | [모델 3종 및 렌더](../../../AssetLab/1F/kit-her/KIT-HER-5-motifs/Preview.png) |
+| KIT-HER-1 | 맵, 배경 | 전통 건축 벽 패널. 문 있는 벽과 막힌 벽 두 종류 | 검토 | [조립한 방과 벽 3종 렌더](../../../AssetLab/1F/kit-her/KIT-HER-1-walls/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/kit-her/KIT-HER-1-walls/INFO.md) |
+| KIT-HER-2 | 맵, 배경 | 전통 건축 기본 바닥 타일과 테두리 | 검토 | [바닥 렌더](../../../AssetLab/1F/kit-her/KIT-HER-2-floor/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/kit-her/KIT-HER-2-floor/INFO.md) |
+| KIT-HER-3 | 맵, 배경 | 전통 건축 기본 천장, 보, 간접등 | 검토 | [천장 렌더](../../../AssetLab/1F/kit-her/KIT-HER-3-ceiling/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/kit-her/KIT-HER-3-ceiling/INFO.md) |
+| KIT-HER-4 | 맵, 배경 | 전통 건축 방 안쪽 문틀과 모서리 기둥 | 검토 | [문틀과 구석 기둥 렌더](../../../AssetLab/1F/kit-her/KIT-HER-4-frame/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/kit-her/KIT-HER-4-frame/INFO.md) |
+| KIT-HER-5 | 맵, 배경 | 전통 건축 반복용 벽 장식 3종 | 검토 | [벽 장식 3종 렌더](../../../AssetLab/1F/kit-her/KIT-HER-5-motifs/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/kit-her/KIT-HER-5-motifs/INFO.md) |
 
 ## 02 궁궐과 전각
 
