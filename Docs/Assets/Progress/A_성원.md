@@ -83,7 +83,7 @@
 | 13-R1 | 유물, 대형 | 산호초 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-R1-coralreef/Preview.png) |
 | 13-R2 | 유물, 소형 | 진주조개 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-R2-pearloyster/Preview.png) |
 | 13-R3 | 유물, 소형 | 가리비 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-R3-scallop/Preview.png) |
-| 13-R4 | 유물, 소형 | 부채산호 | 대기 | |
+| 13-R4 | 유물, 소형 | 부채산호 | 검토 | [시안](../../../AssetLab/1F/13-coral/13-R4-seafan/Preview.png) |
 | 13-R5 | 유물, 소형 | 말미잘 | 대기 | |
 | 13-R6 | 유물, 소형 | 관산호 | 대기 | |
 | 13-R7 | 유물, 소형 | 소라 | 대기 | |
