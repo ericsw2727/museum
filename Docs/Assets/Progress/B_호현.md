@@ -50,7 +50,7 @@
 | 번호 | 구분 | 만들 것 | 상태 | 메모 |
 |---|---|---|---|---|
 | 15-M1 | 맵, 배경 | 벽 배경 그림: 봄 들판과 언덕 풍경 | 검토 | [봄 들판 벽 그림](../../../AssetLab/1F/15-flower/15-M1-backdrop/Backdrop.png) · [제작 기록](../../../AssetLab/1F/15-flower/15-M1-backdrop/INFO.md) |
-| 15-M2 | 맵, 배경 | 바닥과 천장 포인트: 꽃잎 바닥 문양, 온실 유리 천장 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/15-flower/15-M2-floor-glass/Preview.png) |
+| 15-M2 | 맵, 배경 | 바닥과 천장 포인트: 꽃잎 바닥 문양, 온실 유리 천장 | 검토 | [꽃잎 바닥과 유리 천장 렌더](../../../AssetLab/1F/15-flower/15-M2-floor-glass/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-M2-floor-glass/INFO.md) |
 | 15-M3 | 맵, 배경 | 방 전용 장식: 풀 화단, 낮은 정원 울타리 | 검토 | [모델 2종 및 렌더](../../../AssetLab/1F/15-flower/15-M3-garden/Preview.png) |
 | 15-R0 | 유물, 대형 | 야생화 | 검토 | [야생화 렌더](../../../AssetLab/1F/15-flower/15-R0-wildflowers/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R0-wildflowers/INFO.md) |
 | 15-R1 | 유물, 대형 | 호랑나비 | 검토 | [호랑나비 렌더](../../../AssetLab/1F/15-flower/15-R1-swallowtail/Preview.png) · [모델 및 제작 기록](../../../AssetLab/1F/15-flower/15-R1-swallowtail/INFO.md) |
